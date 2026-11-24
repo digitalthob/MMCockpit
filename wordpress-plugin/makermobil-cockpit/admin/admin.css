@@ -1,0 +1,65 @@
+/* Makermobil Cockpit – Backend */
+.mmc-admin { max-width: 1280px; }
+.mmc-admin-title { display: flex; align-items: center; gap: 10px; }
+.mmc-admin-hex { width: 22px; height: 25px; background: #FFE566; border: 0; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); box-shadow: inset 0 0 0 2px #161616; display: inline-block; }
+.mmc-nav { margin-bottom: 18px; }
+.mmc-section-intro { font-size: 14px; max-width: 900px; margin: 14px 0; }
+
+.mmc-box { background: #fff; border: 1px solid #c3c4c7; border-radius: 8px; padding: 6px 20px 16px; margin: 0 0 18px; }
+.mmc-box h2 { font-size: 15px; margin: 14px 0 6px; }
+.mmc-box h3 { font-size: 13px; margin: 12px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
+.mmc-box .form-table { margin-top: 0; }
+.mmc-box .form-table th { width: 230px; padding: 12px 10px 12px 0; }
+.mmc-box .form-table td { padding: 10px 10px; }
+.mmc-intro { border-left: 4px solid #FFE566; }
+.mmc-intro ol { margin-left: 1.4em; }
+
+/* Shortcodes */
+.mmc-sc { display: inline-flex; align-items: center; gap: 4px; margin: 3px 10px 3px 0; }
+.mmc-sc input { font-family: Menlo, Consolas, monospace; font-size: 12px; width: auto; max-width: 100%; background: #f6f7f7; }
+.mmc-copy.is-done { color: #008a20; border-color: #008a20; }
+.mmc-sc-box { background: #fffbe0; border-color: #e6d26a; }
+.mmc-sc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 6px 18px; }
+.mmc-sc-item { display: flex; flex-direction: column; }
+.mmc-sc-label { font-size: 12px; color: #50575e; }
+.mmc-sc-table td { vertical-align: top; }
+.mmc-sc-table td:first-child { width: 34%; }
+.mmc-sc-col { white-space: nowrap; }
+
+/* Felder */
+.mmc-num { width: 120px; }
+.mmc-num.mmc-tiny { width: 70px; }
+.mmc-small { width: 160px; }
+.mmc-month { width: 160px; }
+.mmc-color { width: 46px; height: 32px; padding: 2px; cursor: pointer; }
+.mmc-coords input { width: 80px; margin-right: 4px; }
+.mmc-numlist { display: flex; flex-wrap: wrap; gap: 8px; }
+.mmc-numlist label { display: flex; flex-direction: column; font-size: 11px; color: #50575e; }
+.mmc-numlist input { width: 70px; }
+
+/* Wiederholbare Zeilen */
+.mmc-rep-table { margin-top: 8px; }
+.mmc-rep-table th { font-size: 12px; white-space: nowrap; }
+.mmc-rep-table td { vertical-align: top; padding: 6px 6px; }
+.mmc-rep-table td input[type=text]:not(.mmc-num):not(.mmc-small), .mmc-rep-table td textarea { width: 100%; min-width: 140px; }
+.mmc-rep-table td textarea { min-height: 38px; }
+.mmc-rep-table td select { max-width: 220px; }
+.mmc-rep-actions { width: 76px; white-space: nowrap; text-align: right; }
+.mmc-rep-actions .button-link { font-size: 16px; padding: 2px 5px; text-decoration: none; }
+.mmc-rep-del { color: #b32d2e; }
+.mmc-rep-row:hover td { background: #fcf9e8; }
+
+.mmc-savebar { position: sticky; bottom: 0; background: #f0f0f1; padding: 12px 0; border-top: 1px solid #dcdcde; z-index: 5; }
+
+/* Vorschau im Backend */
+.mmc-preview { margin: 0 -20px 0 -22px; }
+.mmc-preview .mmc { min-height: 400px; }
+
+@media (max-width: 960px) {
+  .mmc-rep-table thead { display: none; }
+  .mmc-rep-table tr { display: block; border-bottom: 1px solid #dcdcde; padding: 6px 0; }
+  .mmc-rep-table td { display: block; }
+  .mmc-rep-table td::before { content: attr(data-label); display: block; font-size: 11px; color: #50575e; }
+  .mmc-rep-actions { text-align: left; }
+  .mmc-sc { flex-wrap: wrap; }
+}
