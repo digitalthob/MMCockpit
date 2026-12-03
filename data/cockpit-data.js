@@ -18,8 +18,10 @@ window.MM_COCKPIT_DATA = {
     // Rahmen: Makermobil ist ein Innovationsprojekt im Rahmen von „Digitale Schule“ des Kultusministeriums BW
     programm: "„Digitale Schule“ des Kultusministeriums Baden-Württemberg",
     traeger: "LMZ Baden-Württemberg",
-    datenstand: "2026-10-02",      // Datum der letzten Datenerhebung (JJJJ-MM-TT)
+    datenstand: "2026-11-24",      // Datum der letzten Datenerhebung (JJJJ-MM-TT)
+    quelle: "Veranstaltungsmeldungen (Formular „Kennzahlen nach einer Veranstaltung“)",
     vorlaeufig: true,              // true = Banner „vorläufige Zahlen“ anzeigen
+    karteNachKlick: false,         // true = Karte (externer Dienst CARTO/OSM) erst nach Klick laden
     laufzeit: { von: "2023-01", bis: "2026-12" },   // Innovationsphase (Entwicklungsphase)
     produktivAb: "2027-01",                          // Start der Produktivphase
   },
@@ -78,49 +80,50 @@ window.MM_COCKPIT_DATA = {
 
   /* ── Belegungsplan ──────────────────────────────────────────────────
      Ein Eintrag = ein Makermobil an einem Ort von Monat „von“ bis „bis“
-     (jeweils einschließlich). workshops/personen je Station, sobald
-     die Excel-Auswertung vorliegt.
+     (jeweils einschließlich). workshops = Anzahl gemeldeter Veranstaltungen,
+     personen = erreichte Lehrkräfte + Schüler:innen (aus den Veranstaltungsmeldungen,
+     zugeordnet nach Makermobil und Monat).
      STAND: vorläufig. Bis Aug. 2026 aus Planstand Oktober 2026, ab Sep. 2026
      abgeglichen mit der Standortliste auf makermobil.de (20.11.2026).
      pruefen: true = Eintrag widerspricht einer anderen Quelle → mit Excel klären. */
   belegungen: [
     // 2025
-    { mm: 1, ort: "Team MM",         von: "2025-01", bis: "2025-07", workshops: null, personen: null, notiz: "" },
-    { mm: 1, ort: "Team MM",         von: "2025-09", bis: "2025-12", workshops: null, personen: null, notiz: "" },
+    { mm: 1, ort: "Team MM",         von: "2025-01", bis: "2025-07", workshops: 11, personen: 1883, notiz: "" },
+    { mm: 1, ort: "Team MM",         von: "2025-09", bis: "2025-12", workshops: 32, personen: 912, notiz: "" },
     { mm: 4, ort: "Team MM",         von: "2025-07", bis: "2025-07", workshops: null, personen: null, notiz: "" },
-    { mm: 4, ort: "Team MM",         von: "2025-10", bis: "2025-12", workshops: null, personen: null, notiz: "" },
+    { mm: 4, ort: "Team MM",         von: "2025-10", bis: "2025-12", workshops: 6, personen: 232, notiz: "" },
     // 2026
-    { mm: 1, ort: "Team MM",         von: "2026-02", bis: "2026-05", workshops: null, personen: null, notiz: "" },
-    { mm: 1, ort: "Calw",            von: "2026-06", bis: "2026-07", workshops: null, personen: null, notiz: "" },
+    { mm: 1, ort: "Team MM",         von: "2026-02", bis: "2026-05", workshops: 12, personen: 353, notiz: "" },
+    { mm: 1, ort: "Calw",            von: "2026-06", bis: "2026-07", workshops: 10, personen: 2282, notiz: "" },
     { mm: 1, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
     { mm: 1, ort: "Team MM",         von: "2026-09", bis: "2027-12", workshops: null, personen: null, notiz: "dauerhaft beim Team Makermobil" },
-    { mm: 2, ort: "Emmendingen",     von: "2026-03", bis: "2026-08", workshops: null, personen: null, notiz: "August: Ferienprogramm" },
+    { mm: 2, ort: "Emmendingen",     von: "2026-03", bis: "2026-08", workshops: 14, personen: 404, notiz: "August: Ferienprogramm" },
     { mm: 2, ort: "Rems-Murr-Kreis", von: "2026-09", bis: "2026-09", workshops: null, personen: null, notiz: "Planstand Okt. 2026; laut makermobil.de ab Okt. in Ravensburg", pruefen: true },
-    { mm: 2, ort: "Ravensburg",      von: "2026-10", bis: "2027-01", workshops: null, personen: null, notiz: "laut makermobil.de" },
-    { mm: 3, ort: "Tuttlingen",      von: "2026-02", bis: "2026-02", workshops: null, personen: null, notiz: "" },
-    { mm: 3, ort: "Konstanz",        von: "2026-03", bis: "2026-05", workshops: null, personen: null, notiz: "" },
-    { mm: 3, ort: "Tuttlingen",      von: "2026-06", bis: "2026-07", workshops: null, personen: null, notiz: "" },
+    { mm: 2, ort: "Ravensburg",      von: "2026-10", bis: "2027-01", workshops: 1, personen: 98, notiz: "laut makermobil.de" },
+    { mm: 3, ort: "Tuttlingen",      von: "2026-02", bis: "2026-02", workshops: 1, personen: 3, notiz: "" },
+    { mm: 3, ort: "Konstanz",        von: "2026-03", bis: "2026-05", workshops: 13, personen: 1184, notiz: "" },
+    { mm: 3, ort: "Tuttlingen",      von: "2026-06", bis: "2026-07", workshops: 11, personen: 323, notiz: "" },
     { mm: 3, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 3, ort: "Tuttlingen",      von: "2026-09", bis: "2027-07", workshops: null, personen: null, notiz: "Kooperation KMZ Konstanz + Tuttlingen" },
-    { mm: 4, ort: "SMZ Karlsruhe",   von: "2026-03", bis: "2026-05", workshops: null, personen: null, notiz: "" },
-    { mm: 4, ort: "Team MM",         von: "2026-06", bis: "2026-07", workshops: null, personen: null, notiz: "" },
+    { mm: 3, ort: "Tuttlingen",      von: "2026-09", bis: "2027-07", workshops: 8, personen: 202, notiz: "Kooperation KMZ Konstanz + Tuttlingen" },
+    { mm: 4, ort: "SMZ Karlsruhe",   von: "2026-03", bis: "2026-05", workshops: 11, personen: 404, notiz: "" },
+    { mm: 4, ort: "Team MM",         von: "2026-06", bis: "2026-07", workshops: 12, personen: 315, notiz: "" },
     { mm: 4, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 4, ort: "SMZ Karlsruhe",   von: "2026-09", bis: "2027-02", workshops: null, personen: null, notiz: "Kooperation SMZ Karlsruhe + KA-Land, Calw, Mittelbaden, Pforzheim" },
-    { mm: 5, ort: "Rhein-Neckar",    von: "2026-02", bis: "2026-05", workshops: null, personen: null, notiz: "" },
-    { mm: 5, ort: "Zollernalb",      von: "2026-06", bis: "2026-06", workshops: null, personen: null, notiz: "" },
-    { mm: 5, ort: "Rhein-Neckar",    von: "2026-07", bis: "2026-07", workshops: null, personen: null, notiz: "" },
+    { mm: 4, ort: "SMZ Karlsruhe",   von: "2026-09", bis: "2027-02", workshops: 3, personen: 143, notiz: "Kooperation SMZ Karlsruhe + KA-Land, Calw, Mittelbaden, Pforzheim" },
+    { mm: 5, ort: "Rhein-Neckar",    von: "2026-02", bis: "2026-05", workshops: 1, personen: 21, notiz: "" },
+    { mm: 5, ort: "Zollernalb",      von: "2026-06", bis: "2026-06", workshops: 7, personen: 195, notiz: "" },
+    { mm: 5, ort: "Rhein-Neckar",    von: "2026-07", bis: "2026-07", workshops: 5, personen: 163, notiz: "" },
     { mm: 5, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 6, ort: "Lörrach",         von: "2026-02", bis: "2026-04", workshops: null, personen: null, notiz: "" },
-    { mm: 6, ort: "Ulm",             von: "2026-05", bis: "2026-07", workshops: null, personen: null, notiz: "" },
+    { mm: 6, ort: "Lörrach",         von: "2026-02", bis: "2026-04", workshops: 10, personen: 217, notiz: "" },
+    { mm: 6, ort: "Ulm",             von: "2026-05", bis: "2026-07", workshops: 12, personen: 752, notiz: "" },
     { mm: 6, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
     { mm: 6, ort: "Ravensburg",      von: "2026-09", bis: "2026-10", workshops: null, personen: null, notiz: "Planstand Okt. 2026; laut makermobil.de ab Nov. in Freiburg", pruefen: true },
     { mm: 6, ort: "Freiburg",        von: "2026-11", bis: "2027-01", workshops: null, personen: null, notiz: "laut makermobil.de" },
-    { mm: 7, ort: "Friedrichshafen", von: "2026-02", bis: "2026-07", workshops: null, personen: null, notiz: "" },
+    { mm: 7, ort: "Friedrichshafen", von: "2026-02", bis: "2026-07", workshops: 36, personen: 450, notiz: "" },
     { mm: 7, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 7, ort: "Heidenheim",      von: "2026-09", bis: "2027-01", workshops: null, personen: null, notiz: "" },
-    { mm: 8, ort: "Neckar-Odenwald", von: "2026-03", bis: "2026-07", workshops: null, personen: null, notiz: "" },
+    { mm: 7, ort: "Heidenheim",      von: "2026-09", bis: "2027-01", workshops: 4, personen: 179, notiz: "" },
+    { mm: 8, ort: "Neckar-Odenwald", von: "2026-03", bis: "2026-07", workshops: 78, personen: 812, notiz: "" },
     { mm: 8, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 8, ort: "Freudenstadt",    von: "2026-09", bis: "2027-01", workshops: null, personen: null, notiz: "" },
+    { mm: 8, ort: "Freudenstadt",    von: "2026-09", bis: "2027-01", workshops: 2, personen: 18, notiz: "" },
   ],
 
   /* ── Meilensteine (Projektgeschichte) ───────────────────────────── */
@@ -131,6 +134,8 @@ window.MM_COCKPIT_DATA = {
       text: "Übernahme von 1 Prototyp-Fahrzeug, 5 Prototyp-Modulen (3D-Druck, Grafik, Lasercutter, Mechatronik, Sticken) und Studio." },
     { datum: "2024/25", titel: "Weiterentwickeln, verbessern, testen",
       text: "Fahrzeug und Module werden im Praxiseinsatz weiterentwickelt und erprobt." },
+    { datum: "2025-01", titel: "Start der digitalen Makermobil-Plattform",
+      text: "Ein Login für Cloud, Support, digitale Verträge, Podcast und Badges – seitdem monatlich weiterentwickelt und an die Anforderungen angepasst." },
     { datum: "2025",    titel: "Testphase & erste Workshops",
       text: "3 Makermobile im Einsatz, erste Workshops mit Schulen und Medienzentren." },
     { datum: "2026",    titel: "Pilotjahr: 8 Makermobile",
@@ -154,8 +159,11 @@ window.MM_COCKPIT_DATA = {
       module: 5,
       studio: true,
       medienzentren: null,
-      workshops:  { ist: null, plan: null },
-      personen:   { ist: null, plan: null },
+      workshops:  { ist: 2, plan: null },
+      personen:   { ist: 250, plan: null },
+      // Wirkung laut Veranstaltungsmeldungen (Summen wie gemeldet)
+      wirkung: { lehrkraefte: 20, schueler: 230, schulenDirekt: 0, schulenMultiplikation: 0,
+        unterrichtsbeispiele: 3, neueOrte: 0, aktualisierteOrte: 0, schultraeger: 0, eigenmittel: 0 },
       text: "Ausgangspunkt war ein Prototyp-Fahrzeug mit fünf Prototyp-Modulen und einem Studio. Ab September 2024 hat das Team Makermobil Fahrzeug und Module übernommen, weiterentwickelt, verbessert und getestet.",
     },
     {
@@ -166,10 +174,12 @@ window.MM_COCKPIT_DATA = {
       color: "#4BA1D3",
       makermobile: 3,
       medienzentren: 2,
-      workshops:  { ist: 53,   plan: null, pruefen: true },
-      personen:   { ist: 3387, plan: null, pruefen: true },
-      pruefHinweis: "An anderer Stelle wurden für 2025 34 Workshops / 3.010 Personen genannt – Abgleich mit Excel ausstehend.",
-      veranstaltungenProMM: [46, 1, 0, 6, 0, 0, 0, 0],
+      workshops:  { ist: 51, plan: null },
+      personen:   { ist: 3137, plan: null },
+      // Wirkung laut Veranstaltungsmeldungen (Summen wie gemeldet)
+      wirkung: { lehrkraefte: 1712, schueler: 1425, schulenDirekt: 29, schulenMultiplikation: 1195,
+        unterrichtsbeispiele: 19, neueOrte: 1, aktualisierteOrte: 1, schultraeger: 40, eigenmittel: 370 },
+      veranstaltungenProMM: [43,  1,  0,  6,  0,  0,  0,  0],
       workshopTypen: [
         { name: "Qualifizierung", wert: 9 },
         { name: "Making trifft Schule", wert: 4 },
@@ -186,10 +196,14 @@ window.MM_COCKPIT_DATA = {
       color: "#F7DB67",
       makermobile: 8,
       medienzentren: 24,
-      workshops:  { ist: 299,   plan: 628 },
-      personen:   { ist: 12022, plan: 17363 },
+      workshops:  { ist: 264,   plan: 628 },
+      personen:   { ist: 9027, plan: 17363, pruefen: true },
+      pruefHinweis: "Personen wie gemeldet. Mögliche Doppelzählungen: „Demokratie erleben“ (3 Meldungen mit je 650 Schüler:innen derselben Schule) und „Personalversammlung“ am 17.03.2026 (je 400 Lehrkräfte, gemeldet von KN und TUT).",
+      // Wirkung laut Veranstaltungsmeldungen (Summen wie gemeldet)
+      wirkung: { lehrkraefte: 2295, schueler: 6732, schulenDirekt: 665, schulenMultiplikation: 1505,
+        unterrichtsbeispiele: 197, neueOrte: 53, aktualisierteOrte: 57, schultraeger: 359, eigenmittel: 2259 },
       planDetail: "Team: 37 · Medienzentrenverbund (MZV): 591",
-      veranstaltungenProMM: [72, 16, 25, 34, 13, 22, 39, 78],
+      veranstaltungenProMM: [22,  16,  33,  27,  15,  22,  42,  80],
       workshopTypen: [
         { name: "Workshops MZV (MtS & WarmUp)", wert: 576 },
         { name: "Lokale Formate & Events (MZV)", wert: 15 },
@@ -229,10 +243,49 @@ window.MM_COCKPIT_DATA = {
     },
   ],
 
+  /* ── Digitale Makermobil-Plattform ─────────────────────────────────
+     Bewusst nicht technisch beschrieben (für den Abschlussbericht).
+     zahl: feste Zahl · zahlAus: "badges" = Summe der Qualifizierungen aus `badgeFuer` */
+  plattform: {
+    titel: "Mehr als Fahrzeuge: die digitale Makermobil-Plattform",
+    text: "Ein Login für alles, was Maker Teacher für ihre Arbeit brauchen – erreichbar über makermobil.de. Seit Anfang 2025 in Betrieb und seitdem jeden Monat weiterentwickelt und an die Anforderungen angepasst.",
+    seit: "2025-01",
+    badgeFuer: ["Maker Assistant", "Maker Teacher"],
+    dienste: [
+      { verb: "Entdecken & buchen", tool: "makermobil.de", icon: "compass", color: "#F7DB67",
+        text: "Lernformate, Anleitungen und Buchung der Makermobile an einem Ort.",
+        zahl: 17, einheit: "Warm Ups online" },
+      { verb: "Material teilen", tool: "Cloud", icon: "cloud", color: "#4BA1D3",
+        text: "Anleitungen, Vorlagen und Projektdateien zum Austausch unter Maker Teachern.",
+        zahlAus: "badges", einheit: "Maker Teacher & Assistants angemeldet" },
+      { verb: "Hilfe bekommen", tool: "Ticketsystem", icon: "lifebuoy", color: "#EDA554",
+        text: "Fragen und Probleme digital melden – nichts geht verloren, alles ist nachvollziehbar.",
+        status: "digitalisiert" },
+      { verb: "Papierlos vereinbaren", tool: "DocuSeal", icon: "pen", color: "#809F33",
+        text: "Verträge und Vereinbarungen digital unterschreiben – DSGVO-konform.",
+        status: "DSGVO-konform" },
+      { verb: "Hören & produzieren", tool: "Podcast", icon: "mic", color: "#CB549B",
+        text: "Podcasts aus dem Studio im Makermobil.",
+        zahl: 2, einheit: "Staffeln", detail: "„Changelog Makerspace“ · „FSJ digital – Jugendmedienschutz“" },
+      { verb: "Wirkung sichtbar machen", tool: "Open Badges", icon: "award", color: "#B52726",
+        text: "Qualifizierungen als digitale Badges – nachweisbar und messbar.",
+        zahlAus: "badges", einheit: "Badges vergeben" },
+    ],
+    // So arbeitet ein Maker Teacher mit der Plattform
+    weg: [
+      { schritt: "Qualifizieren", tool: "Badge", icon: "award" },
+      { schritt: "Material holen", tool: "Cloud", icon: "cloud" },
+      { schritt: "Makermobil buchen", tool: "makermobil.de", icon: "compass" },
+      { schritt: "Workshop durchführen", tool: "Makermobil", icon: "truck" },
+      { schritt: "Fragen klären", tool: "Support", icon: "lifebuoy" },
+      { schritt: "Erfahrungen teilen", tool: "Podcast", icon: "mic" },
+    ],
+  },
+
   /* ── Ausblick & Verstetigung (Produktivphase ab 2027) ──────────────
      Quelle: makermobil.de (Stand 20.11.2026). Planwerte ergänzen, sobald bekannt. */
   ausblick: {
-    text: "Mit dem Ende der Innovationsphase gehen die Makermobile 2027 in die Produktivphase. Was in der Entwicklungsphase entstanden ist – Flotte, Module, Lernformate, Materialien und das Netzwerk der Medienzentren – wird zum Regelangebot für Schulen in Baden-Württemberg.",
+    text: "Mit dem Ende der Innovationsphase gehen die Makermobile 2027 in die Produktivphase. Was in der Entwicklungsphase entstanden ist – Flotte, Module, Lernformate, Materialien, die digitale Plattform und das Netzwerk der Medienzentren – wird zum Regelangebot für Schulen in Baden-Württemberg.",
 
     // Planwerte Produktivphase 2027 (null = noch offen → „Daten folgen“)
     ziele: {

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Makermobil Cockpit – Übergabe an jut-so</title>
+<!-- Quelle des Briefings. PDF erzeugen: node tools/build-briefing.js -->
+<style>
+@font-face { font-family: "Sora"; font-weight: 300; src: url("../../assets/fonts/sora-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 400; src: url("../../assets/fonts/sora-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 600; src: url("../../assets/fonts/sora-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 700; src: url("../../assets/fonts/sora-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-weight: 700; src: url("../../assets/fonts/source-code-pro-latin-700-normal.woff2") format("woff2"); }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+:root { --yellow: #FFE566; --ink: #161616; --muted: #5c5c5c; --line: #A8A8A8; --soft: #FFF3B0; --pink: #CB549B; --green: #809F33; --blue: #4BA1D3; --red: #B52726; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 9.6pt/1.5 "Sora", sans-serif; color: #262626; }
+h1, h2, h3 { font-family: "Source Code Pro", monospace; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); margin: 0; }
+h2 { font-size: 15pt; margin: 22px 0 8px; display: flex; align-items: center; gap: 10px; break-after: avoid; }
+h2 .n { display: inline-flex; width: 26px; height: 29px; align-items: center; justify-content: center; font-size: 11pt; background: var(--yellow); clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+h3 { font-size: 11pt; margin: 14px 0 6px; break-after: avoid; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 4px 0 10px; padding-left: 20px; }
+li { margin: 3px 0; }
+code, .code { font-family: "Source Code Pro", monospace; font-size: 8.8pt; background: #f3f3f3; border: 1px solid #e3e3e3; border-radius: 4px; padding: 1px 5px; }
+.code { display: block; padding: 7px 10px; margin: 6px 0 10px; white-space: pre-wrap; }
+a { color: var(--ink); }
+.eyebrow { font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0 12px; break-inside: avoid; }
+.note { background: var(--soft); border-radius: 8px; padding: 9px 13px; margin: 8px 0 12px; break-inside: avoid; }
+.warn { border-left: 4px solid var(--red); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; break-inside: auto; }
+th { text-align: left; font-size: 7.5pt; letter-spacing: 1.2px; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); padding: 5px 6px; }
+td { border-bottom: 1px solid #e3e3e3; padding: 5px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.check td:first-child { width: 22px; }
+.cb { display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--ink); border-radius: 2px; }
+
+/* Titel */
+.cover { background: var(--yellow); border-radius: 10px; padding: 22px 26px 20px; position: relative; overflow: hidden; margin-bottom: 14px; }
+.cover::after { content: ""; position: absolute; right: -30px; top: -20px; width: 150px; height: 172px; background: #EDA554; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); opacity: .9; }
+.cover img { height: 30px; display: block; margin-bottom: 18px; }
+.cover h1 { font-size: 26pt; line-height: 1.1; margin: 6px 0 8px; position: relative; z-index: 1; }
+.cover .sub { font-size: 11pt; font-weight: 300; max-width: 72%; position: relative; z-index: 1; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 6px; }
+.meta div { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 8.6pt; }
+.meta b { display: block; font-size: 7pt; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+.tasks { counter-reset: t; list-style: none; padding: 0; }
+.tasks li { counter-increment: t; display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid #e3e3e3; }
+.tasks li::before { content: counter(t); flex: 0 0 auto; width: 22px; height: 25px; display: inline-flex; align-items: center; justify-content: center; font: 700 9pt "Source Code Pro", monospace; background: var(--ink); color: #fff; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps > li { counter-increment: s; position: relative; padding-left: 28px; margin: 6px 0; break-inside: avoid; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 8pt/16px "Source Code Pro", monospace; text-align: center; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.shot { margin: 8px 0 14px; break-inside: avoid; }
+.shot img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+.shot figcaption { font-size: 8pt; color: var(--muted); margin-top: 4px; }
+.pb { break-before: page; }
+.foot { margin-top: 18px; font-size: 8pt; color: var(--muted); border-top: 1px solid #e3e3e3; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <img src="../../assets/img/makermobil-logo.png" alt="makermobil">
+  <div class="eyebrow">Übergabe an jut-so GmbH · z. Hd. Julian Hoff</div>
+  <h1>Makermobil Cockpit</h1>
+  <div class="sub">WordPress-Plugin prüfen und installieren, Seite <strong>makermobil.de/cockpit</strong> einrichten und im Footer verlinken.</div>
+</section>
+
+<div class="meta">
+  <div><b>Datum</b>03.12.2026</div>
+  <div><b>Plugin-Version</b>1.1.0</div>
+  <div><b>Von</b>Team Makermobil · LMZ BW<br>Thorsten Belzer</div>
+  <div><b>Kontakt</b>makermobil@lmz-bw.de</div>
+</div>
+
+<h2><span class="n">1</span>Worum es geht</h2>
+<p>Das <strong>Makermobil Cockpit</strong> zeigt die Bilanz der Innovationsphase 2023–2026 und den Ausblick auf die Produktivphase ab 2027. Es enthält Kennzahlen, die Wirkung der Veranstaltungen, den Belegungsplan mit Karte und Zeitstrahl, die digitale Makermobil-Plattform, die Lernformate und das Netzwerk der Medienzentren – gestaltet im Design von makermobil.de.</p>
+<p>Das Cockpit kommt als <strong>eigenständiges WordPress-Plugin</strong>. Nach der Einrichtung pflegt das Team Makermobil alle Werte selbst im Backend. Die Zahlen sind nicht Teil eures Auftrags.</p>
+
+<h2><span class="n">2</span>Euer Auftrag auf einen Blick</h2>
+<ol class="tasks">
+  <li><div><strong>Sicherheitsprüfung</strong> des Plugins (Code-Review und Test auf Staging) – Freigabe vor dem Live-Gang. Unsere Vorprüfung liegt bei (Abschnitt 7).</div></li>
+  <li><div><strong>Installation</strong> zuerst auf der Staging-Umgebung, nach Freigabe auf makermobil.de (Abschnitt 4).</div></li>
+  <li><div><strong>Neue Seite „Cockpit“</strong> unter <code>https://makermobil.de/cockpit/</code> mit dem Shortcode <code>[makermobil_cockpit]</code> (Abschnitt 5).</div></li>
+  <li><div><strong>Link „Cockpit“ im Footer</strong> der Website ergänzen (Abschnitt 6).</div></li>
+  <li><div><strong>Datenschutz:</strong> Kartendienst bewerten, Datenschutzerklärung ergänzen und/oder die 2-Klick-Lösung aktivieren – mit der/dem Datenschutzbeauftragten des LMZ abstimmen (Abschnitt 8).</div></li>
+  <li><div><strong>Abstimmung mit der bestehenden Website:</strong> Caching, Optimierungs- und Sicherheits-Plugins, ggf. Content-Security-Policy (Abschnitt 7).</div></li>
+  <li><div><strong>Abnahme</strong> mit der Checkliste (Abschnitt 9) und kurze Rückmeldung an das Team Makermobil.</div></li>
+</ol>
+
+<h2><span class="n">3</span>Lieferumfang</h2>
+<table>
+  <thead><tr><th>Datei</th><th>Zweck</th></tr></thead>
+  <tbody>
+    <tr><td><code>01_Briefing_Makermobil-Cockpit.pdf</code></td><td>dieses Dokument</td></tr>
+    <tr><td><code>02_Plugin/makermobil-cockpit.zip</code></td><td>WordPress-Plugin, Version 1.1.0 (560 KB) – zum Hochladen in WordPress</td></tr>
+    <tr><td><code>03_Werte/makermobil-cockpit-werte.json</code></td><td>aktuelle Werte. Bereits im Plugin enthalten – nur als Sicherung bzw. zum Import, falls das Plugin schon installiert war</td></tr>
+    <tr><td><code>04_Pruefprotokoll/…txt</code></td><td>unsere Vorprüfung (automatische Codeprüfung, manuelle Prüfpunkte, Funktionstests)</td></tr>
+    <tr><td><code>05_Screenshots/</code></td><td>so soll das Ergebnis aussehen (Frontend, Smartphone, Backend)</td></tr>
+    <tr><td><code>PRUEFSUMMEN-SHA256.txt</code></td><td>Prüfsummen aller Dateien</td></tr>
+  </tbody>
+</table>
+<div class="box"><span class="eyebrow">SHA-256</span><br>
+  <span class="muted">makermobil-cockpit.zip</span><br><code>6f54dc7a8f59f1c9f7b362b26e5d43f8388bc392ed3667934c01efc14d1d22d6</code><br>
+  <span class="muted">makermobil-cockpit-werte.json</span><br><code>62e343417b2de5ab743bb773f2228aabd5c46504dae53ad688f01dd5034d0817</code>
+</div>
+
+<h2><span class="n">4</span>Installation</h2>
+<p><strong>Voraussetzungen:</strong> WordPress ab 6.0, PHP ab 7.4 (getestet mit WordPress 6.9 und PHP 8.3). Es werden keine weiteren Plugins benötigt; das Cockpit funktioniert mit Elementor und mit dem Block-Editor.</p>
+<ol class="steps">
+  <li><strong>Staging:</strong> <em>Plugins → Installieren → Plugin hochladen</em> → <code>makermobil-cockpit.zip</code> → <em>Jetzt installieren</em> → <em>Aktivieren</em>.</li>
+  <li>Im Menü erscheint <strong>„Makermobil Cockpit“</strong>. Der Reiter <em>Vorschau</em> zeigt das fertige Cockpit mit den mitgelieferten Werten – ein Import ist nicht nötig.</li>
+  <li>Sicherheitsprüfung und Abnahme auf Staging (Abschnitte 7 und 9).</li>
+  <li>Nach Freigabe dieselben Schritte auf <strong>makermobil.de</strong>.</li>
+</ol>
+<div class="note"><strong>Spätere Updates:</strong> neue ZIP-Datei genauso hochladen – WordPress bietet „Aktuelle Version durch die hochgeladene ersetzen“ an. Die im Backend gespeicherten Werte bleiben dabei erhalten. <strong>Löschen</strong> des Plugins entfernt dagegen alle gespeicherten Werte (Option <code>mmc_cockpit_data</code>) – vorher unter <em>Import / Export</em> sichern.</div>
+
+<h2><span class="n">5</span>Seite makermobil.de/cockpit einrichten</h2>
+<ol class="steps">
+  <li>Neue Seite anlegen, Titel <strong>„Cockpit“</strong>, Permalink <code>cockpit</code> → <code>https://makermobil.de/cockpit/</code>.</li>
+  <li>Mit Elementor bearbeiten. In den Seiteneinstellungen das Layout <strong>„Elementor Volle Breite“</strong> wählen – Header und Footer der Website bleiben erhalten.</li>
+  <li>Einen Container in <strong>voller Breite ohne Innenabstand</strong> (Padding 0, Abstand 0) anlegen und darin das Widget <strong>„Shortcode“</strong> mit folgendem Inhalt einfügen:
+    <span class="code">[makermobil_cockpit]</span></li>
+  <li>Ohne Elementor: im Block-Editor den Block <strong>„Shortcode“</strong> mit demselben Inhalt verwenden.</li>
+</ol>
+<table>
+  <thead><tr><th>Shortcode</th><th>Wirkung</th></tr></thead>
+  <tbody>
+    <tr><td><code>[makermobil_cockpit]</code></td><td><strong>Für diese Seite.</strong> Ganzes Cockpit mit gelbem Kopfbereich und Tabs – ohne eigene Logo-Leiste und ohne Footer, die liefert die Website.</td></tr>
+    <tr><td><code>[makermobil_cockpit titel="nein"]</code></td><td>ohne gelben Kopfbereich, beginnt direkt mit den Tabs</td></tr>
+    <tr><td><code>[makermobil_cockpit tab="2026"]</code></td><td>startet in einem bestimmten Tab (2023/24, 2025, 2026, 2027)</td></tr>
+    <tr><td><code>[makermobil_cockpit kopf="ja" fuss="ja"]</code></td><td>nur für Seiten ohne Website-Header/-Footer (z. B. „Elementor Canvas“)</td></tr>
+    <tr><td><code>[makermobil_bereich name="…"]</code></td><td>einzelne Bereiche, z. B. für Startseite oder Blog – alle Varianten mit Kopieren-Button unter <em>Makermobil Cockpit → Übersicht &amp; Shortcodes</em></td></tr>
+  </tbody>
+</table>
+<div class="box"><strong>SEO-Vorschlag</strong><br>
+  Seitentitel: <em>Makermobil Cockpit – Bilanz 2023–2026 und Ausblick 2027</em><br>
+  Meta-Beschreibung: <em>Kennzahlen, Wirkung und Einsatzorte der Makermobile in Baden-Württemberg: Bilanz der Innovationsphase 2023–2026 und Ausblick auf die Produktivphase ab 2027.</em></div>
+<div class="note"><strong>Fixierter Website-Header?</strong> Die Tab-Leiste des Cockpits bleibt beim Scrollen oben stehen (unter der WordPress-Adminleiste berücksichtigt). Ist der Website-Header ebenfalls fixiert, den Abstand per CSS anpassen, z. B. <code>.mmc { --mmc-sticky-top: 80px; }</code> (Höhe des Headers).</div>
+
+<h2><span class="n">6</span>Footer-Link</h2>
+<ol class="steps">
+  <li><em>Templates → Theme Builder → Footer</em> öffnen.</li>
+  <li>In der Spalte <strong>„Menü“</strong> (Warm-ups · Making trifft Schule · Hackerdays · Blog) einen Eintrag <strong>„Cockpit“</strong> mit dem Link <code>/cockpit/</code> ergänzen – im selben Stil wie die bestehenden Einträge. Nutzt die Spalte ein WordPress-Menü: <em>Design → Menüs</em> → Seite „Cockpit“ hinzufügen.</li>
+  <li>Footer speichern, Cache leeren, auf Desktop und Smartphone prüfen.</li>
+</ol>
+
+<h2><span class="n">7</span>Sicherheitsprüfung – Hinweise für das Review</h2>
+<table>
+  <thead><tr><th>Thema</th><th>Umsetzung im Plugin</th></tr></thead>
+  <tbody>
+    <tr><td>Aufbau</td><td><code>makermobil-cockpit.php</code> (Einstieg) · <code>includes/class-mmc-data.php</code> (Option lesen/schreiben) · <code>class-mmc-schema.php</code> (Felder, Bereinigung) · <code>class-mmc-shortcodes.php</code> (Shortcodes, Skripte) · <code>class-mmc-admin.php</code> (Backend) · <code>uninstall.php</code> · <code>admin/</code> und <code>assets/</code> (statische Dateien)</td></tr>
+    <tr><td>Daten</td><td>eine Option <code>mmc_cockpit_data</code> (autoload: nein). Keine eigenen Tabellen, keine SQL-Abfragen.</td></tr>
+    <tr><td>Rechte</td><td>Backend und alle Speicher-Aktionen nur mit <code>edit_pages</code> (Redakteur:innen, Admins), anpassbar über den Filter <code>mmc_capability</code>.</td></tr>
+    <tr><td>Schreibende Aktionen</td><td>nur <code>admin-post</code>: <code>mmc_save</code>, <code>mmc_import</code>, <code>mmc_reset</code> – jeweils Capability-Prüfung und Nonce. Keine <code>nopriv</code>-Aktionen, kein REST, kein AJAX, keine Datei-Uploads auf den Server (der Import liest JSON im Browser in ein Textfeld).</td></tr>
+    <tr><td>Eingaben</td><td>jedes Feld nach Typ bereinigt (Text, Zahl, Datum, Monat, Hex-Farbe, Auswahl gegen Whitelist); Import wird geprüft und rekursiv bereinigt.</td></tr>
+    <tr><td>Ausgaben</td><td>Backend mit <code>esc_html/esc_attr/esc_url/esc_textarea</code>. Frontend-Daten als JSON (<code>wp_json_encode</code> mit <code>JSON_HEX_TAG|AMP|APOS|QUOT</code>) in einem Inline-Skript; das JavaScript maskiert alle Texte und prüft Farben und Bildpfade.</td></tr>
+    <tr><td>Externe Verbindungen</td><td>Server: keine. Browser: nur Kartenkacheln von <code>basemaps.cartocdn.com</code> (optional erst nach Klick).</td></tr>
+    <tr><td>Bibliotheken</td><td>lokal im Plugin: Chart.js 4.4.1 (MIT), Leaflet 1.9.4 (BSD-2-Clause), Schriften Sora und Source Code Pro (SIL OFL). Kein CDN, keine Google Fonts.</td></tr>
+    <tr><td>Skripte laden</td><td>CSS und JavaScript werden nur auf Seiten mit Cockpit-Shortcode geladen.</td></tr>
+  </tbody>
+</table>
+<h3>Unsere Vorprüfung (Details im Prüfprotokoll)</h3>
+<ul>
+  <li>PHP_CodeSniffer, <strong>WordPress-Extra</strong>: 0 Befunde · Sicherheitsregeln (Escaping, Nonces, Bereinigung, DB): 0 Befunde, 8 begründete Ausnahmen im Code dokumentiert</li>
+  <li><strong>PHPCompatibilityWP</strong> ab PHP 7.4: 0 Befunde</li>
+  <li>Funktionstests in einer WordPress-6.9-Testinstallation: Installation per ZIP, Deinstallation, Rechte, Zugriff ohne Anmeldung, Skript-Eingabe in Textfeldern, Theme-Robustheit, Smartphone, 2-Klick-Karte</li>
+</ul>
+<h3>Bitte von euch prüfen</h3>
+<table class="check"><tbody>
+  <tr><td><span class="cb"></span></td><td>Code-Review des Plugins und Test auf einer Staging-Kopie mit Theme (Hello Elementor + Child-Theme), Elementor Pro und allen installierten Plugins</td></tr>
+  <tr><td><span class="cb"></span></td><td>Plugin „Plugin Check“ (wordpress.org) auf Staging</td></tr>
+  <tr><td><span class="cb"></span></td><td>Sicherheits-/Firewall-Plugins: keine Blockade der Speicher-Aktionen im Backend</td></tr>
+  <tr><td><span class="cb"></span></td><td><strong>Content-Security-Policy:</strong> Falls aktiv, das Inline-Skript mit den Cockpit-Daten (<code>window.MM_COCKPIT_DATA</code>) per Nonce/Hash erlauben; für die Karte <code>img-src https://*.basemaps.cartocdn.com</code></td></tr>
+  <tr><td><span class="cb"></span></td><td><strong>Optimierungs-Plugins:</strong> Skripte mit dem Handle-Präfix <code>mmc-</code> nicht zusammenfassen oder verzögern (die Reihenfolge Daten → Chart.js/Leaflet → cockpit.js muss erhalten bleiben)</td></tr>
+  <tr><td><span class="cb"></span></td><td><strong>Seiten-Cache:</strong> nach dem Speichern im Backend muss <code>/cockpit/</code> neu ausgeliefert werden (Cache leeren oder Seite kurz cachen)</td></tr>
+</tbody></table>
+
+<h2><span class="n">8</span>Datenschutz</h2>
+<p>Das Plugin setzt <strong>keine Cookies</strong>, enthält <strong>kein Tracking</strong> und lädt <strong>keine Google Fonts und kein CDN</strong>. Einzige externe Quelle sind die <strong>Kartenkacheln</strong> von CARTO (auf Basis von OpenStreetMap, <code>basemaps.cartocdn.com</code>). Beim Laden der Karte wird die IP-Adresse der Besucher:innen an diesen Dienst übertragen.</p>
+<table>
+  <thead><tr><th>Möglichkeit</th><th>Umsetzung</th></tr></thead>
+  <tbody>
+    <tr><td>a) Hinweis in der Datenschutzerklärung</td><td>Textvorschlag unten, Rechtsgrundlage durch die/den Datenschutzbeauftragte:n festlegen</td></tr>
+    <tr><td>b) 2-Klick-Lösung</td><td><em>Makermobil Cockpit → Allgemein → Datenschutz → „Karte erst nach Klick laden“</em>. Statt der Karte erscheint ein Hinweis mit Button „Karte laden“; vorher wird nichts vom Kartendienst geladen. Die Zustimmung gilt bis zum Schließen des Browsers (sessionStorage).</td></tr>
+  </tbody>
+</table>
+<div class="note"><strong>Unsere Empfehlung:</strong> a) und b) kombinieren – die endgültige Entscheidung trifft die/der Datenschutzbeauftragte des LMZ.</div>
+<div class="box"><span class="eyebrow">Textvorschlag für die Datenschutzerklärung (unverbindlich, bitte prüfen lassen)</span>
+<p style="margin-top:6px"><strong>Kartendarstellung im Makermobil Cockpit.</strong> Auf der Seite „Cockpit“ zeigen wir eine Karte der Einsatzorte der Makermobile. Die Kartengrafiken werden vom Dienst CARTO (carto.com) auf Grundlage von OpenStreetMap-Daten bereitgestellt. Beim Laden der Karte wird Ihre IP-Adresse an die Server dieses Anbieters übermittelt. Die Karte wird erst geladen, wenn Sie auf „Karte laden“ klicken. Weitere Informationen finden Sie in der Datenschutzerklärung von CARTO.</p></div>
+
+<h2 class="pb"><span class="n">9</span>Abnahme-Checkliste</h2>
+<table class="check"><tbody>
+  <tr><td><span class="cb"></span></td><td><code>https://makermobil.de/cockpit/</code> ist erreichbar; Website-Header und -Footer sind sichtbar, das Cockpit hat keine eigene Logo-Leiste und keinen eigenen Footer.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Der Footer-Link „Cockpit“ führt auf die Seite – auf Desktop und Smartphone.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Alle fünf Tabs laden (Gesamtbilanz, 2023/24, 2025, 2026, 2027); die Tab-Leiste bleibt beim Scrollen sichtbar und verdeckt nichts.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Karte (ggf. nach Klick), Zeitstrahl (Balken anklickbar, Details erscheinen) und Diagramme werden angezeigt.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Smartphone: keine seitliche Scrollleiste, Tabs lassen sich wischen.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Keine Fehler in der Browser-Konsole – auch mit aktivem Cache und aktiven Optimierungs-Plugins.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Backend: Ein Teammitglied mit Rolle Redakteur:in sieht „Makermobil Cockpit“, ändert einen Wert, speichert – die Änderung erscheint auf <code>/cockpit/</code>.</td></tr>
+  <tr><td><span class="cb"></span></td><td>„Kopieren“-Buttons der Shortcodes funktionieren; Reiter „Vorschau“ zeigt das Cockpit.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Datenschutzerklärung aktualisiert und Entscheidung zur 2-Klick-Lösung umgesetzt.</td></tr>
+  <tr><td><span class="cb"></span></td><td>Sicherheitsprüfung abgeschlossen; Befunde und Freigabe an das Team Makermobil gemeldet.</td></tr>
+</tbody></table>
+
+<h2><span class="n">10</span>Gut zu wissen</h2>
+<ul>
+  <li><strong>Inhalte:</strong> Einige Zahlen sind noch vorläufig. Der Hinweis „Vorläufig“ und die Markierungen <strong>*</strong> sind gewollt, kein Fehler. Die Werte pflegt das Team Makermobil.</li>
+  <li><strong>Zugänge:</strong> Das Team Makermobil braucht für die Pflege die Rolle Redakteur:in oder höher.</li>
+  <li><strong>Fragen:</strong> makermobil@lmz-bw.de</li>
+</ul>
+
+<h2 class="pb"><span class="n">11</span>So soll es aussehen</h2>
+<figure class="shot"><img src="shots/01_Seite-cockpit_Gesamtbilanz.jpg" alt=""><figcaption>Seite /cockpit: gelber Kopfbereich, Tabs und Kennzahlen – darüber der Website-Header (hier nur angedeutet).</figcaption></figure>
+<figure class="shot"><img src="shots/02_Gesamtbilanz_Wirkung.jpg" alt=""><figcaption>Gesamtbilanz: Wirkung der Veranstaltungen.</figcaption></figure>
+<div class="two">
+  <figure class="shot"><img src="shots/05_Backend_Uebersicht-Shortcodes.jpg" alt=""><figcaption>Backend: Übersicht mit allen Shortcodes und Kopieren-Buttons.</figcaption></figure>
+  <figure class="shot"><img src="shots/06_Backend_Werte-2026.jpg" alt=""><figcaption>Backend: Werte pflegen (Reiter 2026).</figcaption></figure>
+</div>
+<div class="two">
+  <figure class="shot"><img src="shots/03_Tab-2026_Ziele-und-Wirkung.jpg" alt=""><figcaption>Tab 2026: Zielerreichung und Wirkung.</figcaption></figure>
+  <figure class="shot" style="max-width:62%"><img src="shots/04_Smartphone.jpg" alt=""><figcaption>Smartphone-Ansicht.</figcaption></figure>
+</div>
+
+<div class="foot">Makermobil Cockpit · Übergabe an jut-so GmbH · Team Makermobil, Landesmedienzentrum Baden-Württemberg · 03.12.2026</div>
+</body>
+</html>

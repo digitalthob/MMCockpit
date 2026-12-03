@@ -8,7 +8,7 @@ Läuft rein im Browser – zunächst auf **GitHub Pages**, später eingebettet i
 
 | Tab | Inhalt |
 |---|---|
-| **Gesamtbilanz** (Start) | Kennzahlen der Innovationsphase, Entwicklung „1 Prototyp → 8 Makermobile → Regelbetrieb“, Meilensteine, Plan vs. Ist, Belegungsplan als Zeitstrahl, Nutzung je Medienzentrum |
+| **Gesamtbilanz** (Start) | Kennzahlen der Innovationsphase, Entwicklung „1 Prototyp → 8 Makermobile → Regelbetrieb“, digitale Makermobil-Plattform (ein Login für Cloud, Support, Verträge, Podcast, Badges), Meilensteine, Plan vs. Ist, Belegungsplan als Zeitstrahl, Nutzung je Medienzentrum |
 | **2023/24** – Prototyp & Aufbau | Ausgangslage, die sechs Module mit Illustrationen, Meilensteine der Aufbauphase |
 | **2025** – Testphase | Kennzahlen, Karte + Zeitstrahl, Veranstaltungen je Makermobil, Workshop-Typen |
 | **2026** – Pilotjahr | Kennzahlen, Zielerreichung, Karte + Zeitstrahl, Anfragen, Formate, Qualifizierung (Badges), Nutzung je Medienzentrum |
@@ -26,6 +26,9 @@ assets/css/cockpit.css     Gestaltung im Design von makermobil.de, unter .mmc ge
 assets/img/                Logos, Modul-Illustrationen, Badges, Förderer-Logos (von makermobil.de)
 assets/fonts/              Sora + Source Code Pro (lokal, SIL Open Font License)
 assets/vendor/             Chart.js 4.4.1 und Leaflet 1.9.4 (lokal, MIT/BSD)
+wordpress-plugin/          Quelltext des WordPress-Plugins (PHP, Backend)
+tools/build-plugin.sh      baut dist/makermobil-cockpit.zip
+dist/                      fertiges Plugin-ZIP
 archiv/buchungstool/       früheres Buchungstool (nicht mehr eingebunden)
 ```
 
@@ -41,6 +44,7 @@ Alle Werte stehen in **`data/cockpit-data.js`** – der übrige Code muss dafür
 - `meta.datenstand` – Datum der letzten Datenerhebung (wird im Kopf angezeigt).
 - `meta.vorlaeufig` – `true` zeigt das Banner „Vorläufige Zahlen“; nach Einpflegen der Endzahlen auf `false` setzen.
 - `phasen` – Kennzahlen je Projektphase (Workshops/Personen jeweils `ist` und `plan`); die Phase mit `typ: "ausblick"` erzeugt den Tab „2027“.
+- `plattform` – die sechs Dienste der digitalen Plattform und der Arbeitsweg eines Maker Teachers (Zahlen optional; `zahlAus: "badges"` rechnet aus den Qualifizierungen).
 - `ausblick` – Lernformate, Netzwerk der Medienzentren, Planungen und **Planwerte 2027** (`ziele`).
 - `meta.laufzeit` = Innovationsphase, `meta.produktivAb` = Start der Produktivphase (wird im Zeitstrahl schraffiert).
 - `belegungen` – ein Eintrag je Stationierung: Makermobil, Ort, `von`/`bis` als `"JJJJ-MM"`, optional Workshops und Personen. Daraus entstehen Zeitstrahl, Karte und die Tabelle „Nutzung je Medienzentrum“.
@@ -53,13 +57,36 @@ Alle Werte stehen in **`data/cockpit-data.js`** – der übrige Code muss dafür
 1. **Settings → Pages → Branch `main`, Ordner `/ (root)`**.
 2. Cockpit unter `https://<benutzer>.github.io/MMCockpit/` aufrufen.
 
-## Später: Einbindung in WordPress (makermobil.de)
+## WordPress-Plugin (makermobil.de)
 
-Das Cockpit ist so gebaut, dass es ohne Anpassungen in eine WordPress-Seite passt:
+Fertiges Plugin zum Hochladen: **[`dist/makermobil-cockpit.zip`](dist/makermobil-cockpit.zip)**
+→ in WordPress unter *Plugins → Installieren → Plugin hochladen* einspielen und aktivieren.
 
-- **Variante A – iFrame (am einfachsten):** Ordner auf den Webspace hochladen und per Block „Benutzerdefiniertes HTML“ einbinden:
-  `<iframe src="/cockpit/index.html" style="width:100%;height:2400px;border:0"></iframe>`
-- **Variante B – direkt in die Seite:** `<div id="mm-cockpit" class="mmc"></div>` in die Seite setzen und `cockpit.css`, Chart.js, Leaflet, `cockpit-data.js` und `cockpit.js` einbinden (z. B. per kleinem Plugin oder Child-Theme). Alle Styles sind unter `.mmc` gekapselt und kollidieren nicht mit dem Theme. Bilder werden relativ zur Adresse von `cockpit.js` geladen; bei abweichender Ablage `data-base="/pfad/zum/cockpit/"` am Container setzen.
+**Backend:** Menüpunkt *Makermobil Cockpit* mit Reitern (Allgemein, 2023/24, 2025, 2026, Belegungsplan, Standorte, Flotte & Module, Meilensteine, Plattform, Ausblick 2027, Import/Export, Vorschau). In jedem Reiter stehen die passenden Shortcodes mit *Kopieren*-Button. Pflegen dürfen alle mit der Rolle Redakteur:in oder Administrator:in.
+
+**Shortcodes:**
+
+| Shortcode | Wirkung |
+|---|---|
+| `[makermobil_cockpit]` | ganzes Cockpit mit Tabs – ohne eigene Logo-Leiste und Footer (liefert die Website) |
+| `[makermobil_cockpit titel="nein" tab="2026"]` | ohne gelben Kopfbereich, Start im Tab 2026 |
+| `[makermobil_cockpit kopf="ja" fuss="ja"]` | mit Logo-Leiste und Förderer-Footer, z. B. für „Elementor Canvas“ |
+| `[makermobil_bereich name="plattform"]` | einzelner Bereich |
+| `[makermobil_bereich name="stationierung" jahr="2026"]` | einzelner Bereich für ein Jahr |
+
+Bereiche: `titel`, `kennzahlen`, `wirkung`, `entwicklung`, `plattform`, `meilensteine`, `jahresvergleich`, `zielerreichung`, `belegungsplan`, `medienzentren`, `stationierung`, `ausgangslage`, `module`, `veranstaltungen`, `workshoptypen`, `anfragen`, `formate`, `qualifizierung`, `ausblick`, `lernformate`, `netzwerk`, `planwerte`. Mehrere Bereiche auf einer Seite sind möglich.
+
+**Plugin neu bauen** (nach Änderungen an `assets/` oder `data/cockpit-data.js`):
+
+```bash
+./tools/build-plugin.sh
+```
+
+**Übergabepaket für die Webagentur:** [`dist/Makermobil-Cockpit_Uebergabe_jut-so.zip`](dist/Makermobil-Cockpit_Uebergabe_jut-so.zip) – Briefing (PDF), Plugin, Werte, Prüfprotokoll, Screenshots, Prüfsummen. Quelle des Briefings: `docs/uebergabe/`, neu erzeugen mit `./tools/build-uebergabe.sh`.
+
+**Werte in ein bereits installiertes Plugin übernehmen:** Unter *Makermobil Cockpit → Import / Export* die Datei [`dist/makermobil-cockpit-werte.json`](dist/makermobil-cockpit-werte.json) importieren (ersetzt alle Werte).
+
+Das Skript kopiert die gemeinsamen Dateien ins Plugin, erzeugt die Startwerte `default-data.json` und packt `dist/makermobil-cockpit.zip`. Die Startwerte gelten nur, solange im Backend noch nichts gespeichert wurde.
 
 ## Externe Abhängigkeiten / Datenschutz
 
