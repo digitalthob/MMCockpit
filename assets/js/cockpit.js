@@ -336,7 +336,7 @@
         <div class="mmc-detail-grid">
           <div><span>Zeitraum</span><strong>${fmtRange(b.a, b.z)}</strong></div>
           <div><span>Dauer</span><strong>${months(b, -Infinity, Infinity)} Monat(e)</strong></div>
-          <div><span>Workshops</span><strong>${num(b.workshops)}</strong></div>
+          <div><span>Veranstaltungen</span><strong>${num(b.workshops)}</strong></div>
           <div><span>Personen erreicht</span><strong>${num(b.personen)}</strong></div>
         </div>${b.notiz ? `<div style="margin-top:10px;color:#5c5c5c">${pruef(b)} ${esc(b.notiz)}</div>` : ""}`;
       detail.hidden = false;
@@ -359,7 +359,7 @@
     const tWs = rows.some((r) => r.ws != null) ? sum(rows.map((r) => r.ws)) : null;
     const tPs = rows.some((r) => r.ps != null) ? sum(rows.map((r) => r.ps)) : null;
     return `<div class="mmc-table-wrap"><table class="mmc-table">
-      <thead><tr><th>Medienzentrum</th><th>Makermobil</th><th>Zeitraum</th><th class="num">Monate</th><th class="num">Workshops</th><th class="num">Personen</th></tr></thead>
+      <thead><tr><th>Medienzentrum</th><th>Makermobil</th><th>Zeitraum</th><th class="num">Monate</th><th class="num">Veranstaltungen</th><th class="num">Personen</th></tr></thead>
       <tbody>${rows.map((r) => `<tr>
         <td>${esc(ort(r.k).name)}</td>
         <td>${r.mms.map(mmTag).join(" ")}</td>
@@ -445,6 +445,8 @@
   //  BEREICHE – jeder Bereich liefert { html, init } und ist einzeln einbettbar
   //  ctx: { root, mode: "app"|"block", uid(), charts[], maps[] }, o: { phase, … }
   // ════════════════════════════════════════════════════════════════════
+  const split = (w) => (w && (isNum(w.lehrkraefte) || isNum(w.schueler)) ? `${num(w.lehrkraefte)} Lehrkräfte · ${num(w.schueler)} Schüler:innen` : "");
+  const sumW = (list, k) => sum(list.map((p) => p.wirkung && p.wirkung[k]));
   const yearPhase = (o) => (o.phase && phaseYear(o.phase) && o.phase.typ !== "ausblick" ? o.phase : lastWith((p) => phaseYear(p)));
 
   const BLOCKS = {
@@ -490,7 +492,7 @@
           ${kpi({ icon: "truck", value: isNum(p.makermobile) ? Number(p.makermobile) : "—", label: "Prototyp-Fahrzeug", sub: "Ausgangsbasis", accent: C.grey })}
           ${kpi({ icon: "layers", raw: `${num(p.module)}&thinsp;+&thinsp;1`, label: "Module + Studio", sub: D.module.map((m) => esc(m.name)).join(" · "), accent: C.pink })}
           ${kpi({ icon: "tool", value: "09/2024", label: "Start Team", sub: "Übernahme & Weiterentwicklung", accent: C.red })}
-          ${kpi({ icon: "target", value: num(p.workshops.ist), label: "Workshops", sub: !isNum(p.workshops.ist) ? "Daten folgen" : "", accent: C.green })}
+          ${kpi({ icon: "target", value: isNum(p.workshops.ist) ? Number(p.workshops.ist) : "—", label: "Veranstaltungen", sub: !isNum(p.workshops.ist) ? "Daten folgen" : `${num(p.personen.ist)} Personen erreicht (ab 09/2024)`, accent: C.green })}
         </div>` };
       }
       if (p) {
@@ -500,8 +502,8 @@
         return { html: `<div class="mmc-kpis">
           ${kpi({ icon: "truck", value: isNum(p.makermobile) ? Number(p.makermobile) : "—", label: "Makermobile", sub: "im Einsatz", accent: C.red })}
           ${kpi({ icon: "building", value: isNum(p.medienzentren) ? Number(p.medienzentren) : "—", label: "Medienzentren", sub: `${new Set(yBel.filter((b) => b.typ === "mz").map((b) => b.ort)).size} im Belegungsplan`, accent: C.pink })}
-          ${kpi({ icon: "target", value: isNum(p.workshops.ist) ? Number(p.workshops.ist) : "—", label: "Workshops", sub: isNum(p.workshops.plan) ? `Plan: ${num(p.workshops.plan)}` : "durchgeführt", accent: C.green, flagHtml: flag(p.workshops, hint) })}
-          ${kpi({ icon: "users", value: isNum(p.personen.ist) ? Number(p.personen.ist) : "—", label: "Personen erreicht", sub: isNum(p.personen.plan) ? `Plan: ${num(p.personen.plan)}` : "direkt", accent: C.yellow2, flagHtml: flag(p.personen, hint) })}
+          ${kpi({ icon: "target", value: isNum(p.workshops.ist) ? Number(p.workshops.ist) : "—", label: "Veranstaltungen", sub: isNum(p.workshops.plan) ? `Plan: ${num(p.workshops.plan)} Workshops` : "gemeldet", accent: C.green, flagHtml: flag(p.workshops, hint) })}
+          ${kpi({ icon: "users", value: isNum(p.personen.ist) ? Number(p.personen.ist) : "—", label: "Personen erreicht", sub: [split(p.wirkung), isNum(p.personen.plan) ? `Plan: ${num(p.personen.plan)}` : ""].filter(Boolean).join("<br>") || "direkt", accent: C.yellow2, flagHtml: flag(p.personen, hint) })}
         </div>` };
       }
       // Gesamtbilanz der Innovationsphase
@@ -516,8 +518,8 @@
       return { html: `<div class="mmc-kpis">
         ${kpi({ icon: "truck", raw: `${num(first.makermobile)}&thinsp;→&thinsp;<span data-count="${isNum(LAST.makermobile) ? Number(LAST.makermobile) : 0}">${num(LAST.makermobile)}</span>`, label: "Makermobile", sub: "vom Prototyp zur Flotte", accent: C.red })}
         ${kpi({ icon: "building", value: maxMZ || "—", label: "Medienzentren", sub: `${new Set(mzIn.map((b) => b.ort)).size} Standorte im Belegungsplan`, accent: C.pink })}
-        ${kpi({ icon: "target", value: sum(withNums.map((x) => x.workshops.ist)), label: "Workshops", sub: withNums.map((x) => `${esc(x.tab)}: ${num(x.workshops.ist)}`).join(" · "), accent: C.green, flagHtml })}
-        ${kpi({ icon: "users", value: sum(PAST.map((x) => x.personen.ist)), label: "Personen erreicht", sub: "Lehrkräfte, Schüler:innen, Öffentlichkeit", accent: C.yellow2, flagHtml })}
+        ${kpi({ icon: "target", value: sum(withNums.map((x) => x.workshops.ist)), label: "Veranstaltungen", sub: withNums.map((x) => `${esc(x.tab)}: ${num(x.workshops.ist)}`).join(" · "), accent: C.green, flagHtml: withNums.some((x) => x.workshops.pruefen) ? flagHtml : "" })}
+        ${kpi({ icon: "users", value: sum(PAST.map((x) => x.personen.ist)), label: "Personen erreicht", sub: PAST.some((x) => x.wirkung) ? `${num(sumW(PAST, "lehrkraefte"))} Lehrkräfte · ${num(sumW(PAST, "schueler"))} Schüler:innen` : "Lehrkräfte, Schüler:innen, Öffentlichkeit", accent: C.yellow2, flagHtml: PAST.some((x) => x.personen.pruefen) ? flagHtml : "" })}
         ${kpi({ icon: "award", value: qp ? sum(qp.qualifizierung.map((q) => q.wert)) : "—", label: "Qualifiziert", sub: qp ? "Maker Teacher, Assistant u. a." : "Daten folgen", accent: C.blue })}
         ${kpi({ icon: "calendar", value: sum(mzIn.map((b) => months(b, from, to))), label: "Einsatzmonate", sub: "bei Medienzentren (Summe)", accent: C.orange })}
       </div>` };
@@ -531,12 +533,12 @@
           : D.makermobile.slice(0, Number(p.makermobile) || 0).map((m) => `<span class="mmc-van" style="--van:${col(m.color)}" title="${esc(mmLabel(m))}"></span>`).join("");
         const mods = p.module ? `<div class="mmc-mods">${D.module.map((m) => `<img src="${IMG(m.bild)}" alt="${esc(m.name)}" title="${esc(m.name)}" loading="lazy">`).join("")}</div>` : "";
         const facts = p.key === "aufbau"
-          ? `<strong>1 Prototyp</strong> · ${num(p.module)} Module + Studio`
+          ? `<strong>1 Prototyp</strong> · ${num(p.module)} Module + Studio${isNum(p.workshops.ist) ? `<br><strong>${num(p.workshops.ist)}</strong> Veranstaltungen · <strong>${num(p.personen.ist)}</strong> Personen` : ""}`
           : p.typ === "ausblick"
           ? `<strong>Regelbetrieb</strong> ab ${MONTHS[idxMonth(PROD)]} ${PROD_Y}<br>
              ${D.ausblick ? `${arr(D.ausblick.lernformate).length} Lernformate · ${arr(D.ausblick.netzwerk).length} Medienzentren im Netzwerk` : ""}`
           : `<strong>${num(p.makermobile)} Makermobile</strong> · ${isNum(p.medienzentren) ? `${num(p.medienzentren)} Medienzentren` : "Medienzentren: —"}<br>
-             <strong>${num(p.workshops.ist)}</strong> Workshops${flag(p.workshops, p.pruefHinweis)} · <strong>${num(p.personen.ist)}</strong> Personen${flag(p.personen, p.pruefHinweis)}`;
+             <strong>${num(p.workshops.ist)}</strong> Veranstaltungen${flag(p.workshops, p.pruefHinweis)} · <strong>${num(p.personen.ist)}</strong> Personen${flag(p.personen, p.pruefHinweis)}`;
         return `<div class="mmc-step${p.typ === "ausblick" ? " is-future" : ""}">
           <div class="mmc-eyebrow" style="color:#5c5c5c">${esc(p.tab)}${p.typ === "ausblick" ? " · Ausblick" : ""}</div>
           <div class="mmc-step-title mmc-h">${esc(p.label)}</div>
@@ -578,6 +580,29 @@
         body: `<p class="mmc-svc-lead">${esc(P.text)}</p><div class="mmc-platform">${wabe}${liste}</div>${weg}` }) };
     },
 
+    // Wirkung der Veranstaltungen (aus den Veranstaltungsmeldungen)
+    wirkung: (ctx, o) => {
+      const list = o.phase ? [o.phase] : PAST;
+      const withW = list.filter((p) => p.wirkung);
+      const v = (k) => (withW.length ? sumW(withW, k) : null);
+      const items = [
+        ["users", C.yellow2, v("lehrkraefte"), "Lehrkräfte erreicht"],
+        ["users", C.orange, v("schueler"), "Schüler:innen erreicht"],
+        ["building", C.blue, v("schulenDirekt"), "Schulen direkt erreicht"],
+        ["network", C.pink, v("schulenMultiplikation"), "Schulen durch Multiplikation"],
+        ["book", C.green, v("unterrichtsbeispiele"), "Unterrichtsbeispiele entwickelt"],
+        ["pin", C.red, v("neueOrte"), "neue Lernorte eingerichtet"],
+        ["tool", C.grey, v("aktualisierteOrte"), "Lernorte modernisiert"],
+        ["flag", C.blue, v("schultraeger"), "Schulträger beteiligt"],
+        ["target", C.green, v("eigenmittel"), "€ Eigenmittel von Schulen & Dritten"],
+      ];
+      const body = withW.length ? `<div class="mmc-stats">${items.map(([ic, c, val, lab]) => `<div class="mmc-stat">${hexIcon(ic, c)}
+          <div><div class="mmc-stat-num">${isNum(val) ? `<span data-count="${val}">${num(val)}</span>` : "—"}</div><div class="mmc-stat-label">${esc(lab)}</div></div></div>`).join("")}</div>
+          <div class="mmc-note">Summen wie gemeldet. Quelle: ${D.meta.quelle ? esc(D.meta.quelle) : "Veranstaltungsmeldungen"}, Stand ${fmtDate(D.meta.datenstand)}. Einzelne Großveranstaltungen (Messen, Barcamps) prägen vor allem die Zahl der Schulen durch Multiplikation.</div>` : empty();
+      return { html: card({ eyebrow: "Wirkung", title: o.phase ? `Wirkung ${esc(o.phase.tab)}` : "Was die Makermobile bewirkt haben", icon: "trend", color: C.green, body,
+        badge: withW.length ? tag(`${num(sum(withW.map((p) => p.workshops.ist)))} Meldungen`) : "" }) };
+    },
+
     meilensteine: (ctx, o) => {
       const aufbau = o.phase && o.phase.key === "aufbau";
       const list = aufbau ? D.meilensteine.filter((m) => /^202[34]/.test(m.datum)) : D.meilensteine;
@@ -598,7 +623,7 @@
             data: {
               labels: ph.map((p) => p.tab),
               datasets: [
-                { type: "bar", label: "Workshops", data: ph.map((p) => (isNum(p.workshops.ist) ? Number(p.workshops.ist) : null)), backgroundColor: ph.map((p) => col(p.color)), borderColor: C.ink, borderWidth: 1.5, borderRadius: 6, borderSkipped: false, maxBarThickness: 80, yAxisID: "y", order: 2 },
+                { type: "bar", label: "Veranstaltungen", data: ph.map((p) => (isNum(p.workshops.ist) ? Number(p.workshops.ist) : null)), backgroundColor: ph.map((p) => col(p.color)), borderColor: C.ink, borderWidth: 1.5, borderRadius: 6, borderSkipped: false, maxBarThickness: 80, yAxisID: "y", order: 2 },
                 { type: "line", label: "Personen erreicht", data: ph.map((p) => (isNum(p.personen.ist) ? Number(p.personen.ist) : null)), borderColor: C.ink, backgroundColor: C.ink, borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointStyle: "rectRot", yAxisID: "y1", order: 1 },
               ],
             },
@@ -607,7 +632,7 @@
               plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${num(c.parsed.y)}` } } },
               scales: {
                 x: { grid: { display: false } },
-                y: { beginAtZero: true, title: { display: true, text: "Workshops" } },
+                y: { beginAtZero: true, title: { display: true, text: "Veranstaltungen" } },
                 y1: { beginAtZero: true, position: "right", grid: { display: false }, title: { display: true, text: "Personen" }, ticks: { callback: (v) => num(v) } },
               },
             },
@@ -885,13 +910,13 @@
 
   // Zusammenstellung der Tabs aus Bereichen
   function viewSpecs(key) {
-    if (key === "bilanz") return [["kennzahlen"], ["entwicklung"], ["plattform"], { grid: [["meilensteine"], ["jahresvergleich"]] }, ["zielerreichung"], ["belegungsplan"], ["medienzentren"]];
+    if (key === "bilanz") return [["kennzahlen"], ["wirkung"], ["entwicklung"], ["plattform"], { grid: [["meilensteine"], ["jahresvergleich"]] }, ["zielerreichung"], ["belegungsplan"], ["medienzentren"]];
     const p = PHASES.find((x) => x.key === key);
     if (!p) return viewSpecs("bilanz");
     const o = { phase: p };
     if (p.typ === "ausblick") return [["ausblick"], ["kennzahlen", o], ["lernformate"], ["stationierung", o], ["netzwerk"], ["planwerte"]];
     if (!phaseYear(p)) return [["kennzahlen", o], ["ausgangslage", o], ["module"], ["meilensteine", o]];
-    return [["kennzahlen", o], ["zielerreichung", o], ["stationierung", o],
+    return [["kennzahlen", o], ["zielerreichung", o], p.wirkung ? ["wirkung", o] : null, ["stationierung", o],
       { grid: [["veranstaltungen", o], ["workshoptypen", o]] },
       (arr(p.anfragenProMonat).some(isNum) || arr(p.formate).length) ? { grid: [["anfragen", o], ["formate", o]] } : null,
       arr(p.qualifizierung).length ? ["qualifizierung", o] : null,

@@ -34,7 +34,7 @@ Schriften (Sora, Source Code Pro), Chart.js und Leaflet sind im Plugin enthalten
 * adresse="nein" – Tabs nicht in der Adresszeile (#2026) merken
 
 [makermobil_bereich name="…" jahr="…"]
-Bereiche: titel, kennzahlen, entwicklung, plattform, meilensteine, jahresvergleich, zielerreichung, belegungsplan, medienzentren, stationierung, ausgangslage, module, veranstaltungen, workshoptypen, anfragen, formate, qualifizierung, ausblick, lernformate, netzwerk, planwerte
+Bereiche: titel, kennzahlen, wirkung, entwicklung, plattform, meilensteine, jahresvergleich, zielerreichung, belegungsplan, medienzentren, stationierung, ausgangslage, module, veranstaltungen, workshoptypen, anfragen, formate, qualifizierung, ausblick, lernformate, netzwerk, planwerte
 
 == Berechtigungen ==
 

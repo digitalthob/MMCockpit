@@ -431,6 +431,15 @@ body.mmc-standalone { margin: 0; background: #F7F7F7; }
 .mmc .mmc-footer-meta { border-top: 1px solid #555; margin-top: 30px; padding-top: 18px; font-size: 0.75rem; color: #bdbdbd; display: flex; gap: 18px; flex-wrap: wrap; }
 .mmc .mmc-footer-meta a { color: #fff; }
 
+/* ── WIRKUNG ── */
+.mmc .mmc-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 20px; }
+.mmc .mmc-stat { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.mmc .mmc-stat .mmc-hexicon { width: 38px; height: 42px; }
+.mmc .mmc-stat .mmc-hexicon svg { width: 18px; height: 18px; }
+.mmc .mmc-stat-num { font: 700 1.6rem/1.05 var(--font-head); letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mmc .mmc-stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+@media (max-width: 640px) { .mmc .mmc-stats { grid-template-columns: 1fr 1fr; gap: 6px 12px; } .mmc .mmc-stat { flex-direction: column; align-items: flex-start; gap: 6px; } }
+
 /* ── EINBETTUNG (WordPress-Shortcodes) ── */
 .mmc.mmc-embed { background: transparent; margin: 0 0 24px; }
 .mmc.mmc-embed .mmc-view > :last-child { margin-bottom: 0; }

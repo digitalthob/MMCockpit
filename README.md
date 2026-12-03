@@ -74,13 +74,15 @@ Fertiges Plugin zum Hochladen: **[`dist/makermobil-cockpit.zip`](dist/makermobil
 | `[makermobil_bereich name="plattform"]` | einzelner Bereich |
 | `[makermobil_bereich name="stationierung" jahr="2026"]` | einzelner Bereich für ein Jahr |
 
-Bereiche: `titel`, `kennzahlen`, `entwicklung`, `plattform`, `meilensteine`, `jahresvergleich`, `zielerreichung`, `belegungsplan`, `medienzentren`, `stationierung`, `ausgangslage`, `module`, `veranstaltungen`, `workshoptypen`, `anfragen`, `formate`, `qualifizierung`, `ausblick`, `lernformate`, `netzwerk`, `planwerte`. Mehrere Bereiche auf einer Seite sind möglich.
+Bereiche: `titel`, `kennzahlen`, `wirkung`, `entwicklung`, `plattform`, `meilensteine`, `jahresvergleich`, `zielerreichung`, `belegungsplan`, `medienzentren`, `stationierung`, `ausgangslage`, `module`, `veranstaltungen`, `workshoptypen`, `anfragen`, `formate`, `qualifizierung`, `ausblick`, `lernformate`, `netzwerk`, `planwerte`. Mehrere Bereiche auf einer Seite sind möglich.
 
 **Plugin neu bauen** (nach Änderungen an `assets/` oder `data/cockpit-data.js`):
 
 ```bash
 ./tools/build-plugin.sh
 ```
+
+**Werte in ein bereits installiertes Plugin übernehmen:** Unter *Makermobil Cockpit → Import / Export* die Datei [`dist/makermobil-cockpit-werte.json`](dist/makermobil-cockpit-werte.json) importieren (ersetzt alle Werte).
 
 Das Skript kopiert die gemeinsamen Dateien ins Plugin, erzeugt die Startwerte `default-data.json` und packt `dist/makermobil-cockpit.zip`. Die Startwerte gelten nur, solange im Backend noch nichts gespeichert wurde.
 
