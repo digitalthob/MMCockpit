@@ -7,6 +7,7 @@
     "datenstand": "2026-11-24",
     "quelle": "Veranstaltungsmeldungen (Formular „Kennzahlen nach einer Veranstaltung“)",
     "vorlaeufig": true,
+    "karteNachKlick": false,
     "laufzeit": {
       "von": "2023-01",
       "bis": "2026-12"

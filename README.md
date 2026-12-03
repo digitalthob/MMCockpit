@@ -82,6 +82,8 @@ Bereiche: `titel`, `kennzahlen`, `wirkung`, `entwicklung`, `plattform`, `meilens
 ./tools/build-plugin.sh
 ```
 
+**Übergabepaket für die Webagentur:** [`dist/Makermobil-Cockpit_Uebergabe_jut-so.zip`](dist/Makermobil-Cockpit_Uebergabe_jut-so.zip) – Briefing (PDF), Plugin, Werte, Prüfprotokoll, Screenshots, Prüfsummen. Quelle des Briefings: `docs/uebergabe/`, neu erzeugen mit `./tools/build-uebergabe.sh`.
+
 **Werte in ein bereits installiertes Plugin übernehmen:** Unter *Makermobil Cockpit → Import / Export* die Datei [`dist/makermobil-cockpit-werte.json`](dist/makermobil-cockpit-werte.json) importieren (ersetzt alle Werte).
 
 Das Skript kopiert die gemeinsamen Dateien ins Plugin, erzeugt die Startwerte `default-data.json` und packt `dist/makermobil-cockpit.zip`. Die Startwerte gelten nur, solange im Backend noch nichts gespeichert wurde.

@@ -15,7 +15,7 @@ class MMC_Data {
 		static $defaults = null;
 		if ( null === $defaults ) {
 			$file     = MMC_DIR . 'data/default-data.json';
-			$json     = is_readable( $file ) ? file_get_contents( $file ) : '';
+			$json     = is_readable( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei im Plugin-Ordner, kein Netzabruf
 			$defaults = json_decode( (string) $json, true );
 			if ( ! is_array( $defaults ) ) {
 				$defaults = array();

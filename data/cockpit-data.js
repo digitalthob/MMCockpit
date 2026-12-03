@@ -21,6 +21,7 @@ window.MM_COCKPIT_DATA = {
     datenstand: "2026-11-24",      // Datum der letzten Datenerhebung (JJJJ-MM-TT)
     quelle: "Veranstaltungsmeldungen (Formular „Kennzahlen nach einer Veranstaltung“)",
     vorlaeufig: true,              // true = Banner „vorläufige Zahlen“ anzeigen
+    karteNachKlick: false,         // true = Karte (externer Dienst CARTO/OSM) erst nach Klick laden
     laufzeit: { von: "2023-01", bis: "2026-12" },   // Innovationsphase (Entwicklungsphase)
     produktivAb: "2027-01",                          // Start der Produktivphase
   },

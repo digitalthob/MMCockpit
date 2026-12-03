@@ -3,7 +3,7 @@
  * Plugin Name:       Makermobil Cockpit
  * Plugin URI:        https://makermobil.de
  * Description:       Bilanz der Innovationsphase und Ausblick der Makermobile als Cockpit. Ganz per [makermobil_cockpit] oder in einzelnen Bereichen per [makermobil_bereich name="…"] einbindbar. Alle Werte unter „Makermobil Cockpit“ im Backend pflegbar.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Team Makermobil · Landesmedienzentrum Baden-Württemberg
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MMC_VERSION', '1.0.0' );
+define( 'MMC_VERSION', '1.1.0' );
 define( 'MMC_FILE', __FILE__ );
 define( 'MMC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MMC_URL', plugin_dir_url( __FILE__ ) );

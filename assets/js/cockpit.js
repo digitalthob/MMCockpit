@@ -379,6 +379,14 @@
   const pinIcon = (color, label) => L.divIcon({ className: "", iconSize: [30, 34], iconAnchor: [15, 17], popupAnchor: [0, -16],
     html: `<div class="mmc-pin"><span style="background:${col(color)};color:${textOn(col(color))}">${esc(label)}</span></div>` });
 
+  // Zustimmung zur Karte für die Dauer der Sitzung merken
+  function mapConsent(set) {
+    try {
+      if (set) sessionStorage.setItem("mmcKarte", "1");
+      return sessionStorage.getItem("mmcKarte") === "1";
+    } catch (e) { return !!set; }
+  }
+
   function createMap(ctx, el) {
     const map = L.map(el, { center: [48.6, 9.0], zoom: 7, scrollWheelZoom: false });
     L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
@@ -720,8 +728,6 @@
           const now = new Date(), nowIdx = now.getFullYear() * 12 + now.getMonth();
           if (!ausblick && nowIdx >= from && nowIdx <= to) fMonth.value = String(nowIdx);
           let map = null;
-          if (HAS_MAP) map = createMap(ctx, mapEl);
-          else mapEl.outerHTML = empty("Karte nicht verfügbar (Leaflet konnte nicht geladen werden).");
           const redraw = wireGantt(ctx, u, from, to, getMM, "mm");
           const update = () => {
             const mi = fMonth.value ? Number(fMonth.value) : null;
@@ -736,6 +742,20 @@
           };
           fMonth.addEventListener("change", update);
           fMM.addEventListener("change", update);
+          // Karte: sofort oder – wenn im Backend eingestellt – erst nach Klick (Datenschutz, externer Kartendienst)
+          const startMap = () => {
+            if (map || !mapEl.isConnected) return;
+            mapEl.classList.remove("is-consent"); mapEl.innerHTML = "";
+            map = createMap(ctx, mapEl); update();
+          };
+          if (!HAS_MAP) mapEl.outerHTML = empty("Karte nicht verfügbar (Leaflet konnte nicht geladen werden).");
+          else if (D.meta.karteNachKlick && !mapConsent()) {
+            mapEl.classList.add("is-consent");
+            mapEl.innerHTML = `<div class="mmc-consent"><p><strong>Karte laden?</strong><br>Die Karte wird von CARTO auf Basis von OpenStreetMap bereitgestellt. Beim Laden wird Ihre IP-Adresse an diesen Dienst übertragen.</p>
+              <button type="button" class="mmc-consent-btn">Karte laden</button></div>`;
+            mapEl.querySelector(".mmc-consent-btn").addEventListener("click", () => { mapConsent(true); window.dispatchEvent(new Event("mmc:karte")); });
+            window.addEventListener("mmc:karte", startMap);
+          } else map = createMap(ctx, mapEl);
           update();
         },
       };

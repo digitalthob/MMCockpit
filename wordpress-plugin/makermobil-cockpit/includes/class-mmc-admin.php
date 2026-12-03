@@ -25,7 +25,16 @@ class MMC_Admin {
 	}
 
 	public static function url( $tab = 'uebersicht', $args = array() ) {
-		return add_query_arg( array_merge( array( 'page' => self::SLUG, 'tab' => $tab ), $args ), admin_url( 'admin.php' ) );
+		return add_query_arg(
+			array_merge(
+				array(
+					'page' => self::SLUG,
+					'tab'  => $tab,
+				),
+				$args
+			),
+			admin_url( 'admin.php' )
+		);
 	}
 
 	public static function action_links( $links ) {
@@ -38,7 +47,7 @@ class MMC_Admin {
 	}
 
 	private static function current_tab() {
-		$tab      = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'uebersicht'; // phpcs:ignore WordPress.Security.NonceVerification
+		$tab      = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'uebersicht'; // phpcs:ignore WordPress.Security.NonceVerification -- nur Anzeige/Navigation im Backend, keine Datenänderung
 		$sections = MMC_Schema::sections();
 		return isset( $sections[ $tab ] ) ? $tab : 'uebersicht';
 	}
@@ -85,12 +94,12 @@ class MMC_Admin {
 	}
 
 	private static function notices() {
-		$msg = isset( $_GET['mmc_msg'] ) ? sanitize_key( wp_unslash( $_GET['mmc_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$msg = isset( $_GET['mmc_msg'] ) ? sanitize_key( wp_unslash( $_GET['mmc_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- nur Anzeige/Navigation im Backend, keine Datenänderung
 		$map = array(
 			'saved'    => array( 'success', 'Gespeichert. Die Änderungen sind sofort auf der Website sichtbar (ggf. Seiten-Cache leeren).' ),
 			'imported' => array( 'success', 'Import abgeschlossen.' ),
 			'reset'    => array( 'success', 'Alle Werte wurden auf die mitgelieferten Startwerte zurückgesetzt.' ),
-			'error'    => array( 'error', get_transient( 'mmc_error_' . get_current_user_id() ) ?: 'Es ist ein Fehler aufgetreten.' ),
+			'error'    => array( 'error', ( get_transient( 'mmc_error_' . get_current_user_id() ) ? get_transient( 'mmc_error_' . get_current_user_id() ) : 'Es ist ein Fehler aufgetreten.' ) ),
 		);
 		if ( isset( $map[ $msg ] ) ) {
 			printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $map[ $msg ][0] ), esc_html( $map[ $msg ][1] ) );
@@ -125,7 +134,7 @@ class MMC_Admin {
 			array( '[makermobil_cockpit kopf="ja" fuss="ja"]', 'Mit eigener Logo-Leiste und Förderer-Footer – nur für Seiten ohne Website-Kopf/-Fuß (z. B. „Elementor Canvas“).' ),
 		);
 		foreach ( $variants as $v ) {
-			echo '<tr><td class="mmc-sc-col">' . self::sc_field( $v[0] ) . '</td><td>' . esc_html( $v[1] ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<tr><td class="mmc-sc-col">' . self::sc_field( $v[0] ) . '</td><td>' . esc_html( $v[1] ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput -- sc_field() maskiert alle Werte intern mit esc_attr()
 		}
 		echo '</tbody></table></div>';
 
@@ -134,7 +143,7 @@ class MMC_Admin {
 		foreach ( MMC_Schema::blocks( $data ) as $name => $b ) {
 			echo '<tr><td><strong>' . esc_html( $b['label'] ) . '</strong><br><span class="description">' . esc_html( $b['desc'] ) . '</span></td><td>';
 			foreach ( $b['jahr'] as $j ) {
-				echo self::sc_field( MMC_Schema::shortcode( $name, $j ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+				echo self::sc_field( MMC_Schema::shortcode( $name, $j ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- sc_field() maskiert alle Werte intern mit esc_attr()
 			}
 			echo '</td></tr>';
 		}
@@ -160,7 +169,7 @@ class MMC_Admin {
 			$blocks = MMC_Schema::blocks( $data );
 			foreach ( $s['shortcodes'] as $sc ) {
 				$label = 'cockpit' === $sc[0] ? 'Ganzes Cockpit' : ( isset( $blocks[ $sc[0] ]['label'] ) ? $blocks[ $sc[0] ]['label'] : $sc[0] );
-				echo '<div class="mmc-sc-item"><span class="mmc-sc-label">' . esc_html( $label . ( $sc[1] ? ' · ' . $sc[1] : '' ) ) . '</span>' . self::sc_field( MMC_Schema::shortcode( $sc[0], $sc[1] ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<div class="mmc-sc-item"><span class="mmc-sc-label">' . esc_html( $label . ( $sc[1] ? ' · ' . $sc[1] : '' ) ) . '</span>' . self::sc_field( MMC_Schema::shortcode( $sc[0], $sc[1] ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- sc_field() maskiert alle Werte intern mit esc_attr()
 			}
 			echo '</div></div>';
 		}
@@ -262,7 +271,14 @@ class MMC_Admin {
 				printf( '<span class="mmc-coords"><input type="text" inputmode="decimal" name="%1$s[0]" value="%2$s" placeholder="48.77" aria-label="Breite"><input type="text" inputmode="decimal" name="%1$s[1]" value="%3$s" placeholder="9.18" aria-label="Länge"></span>', esc_attr( $name ), esc_attr( (string) $lat ), esc_attr( (string) $lng ) );
 				break;
 			case 'numlist':
-				$labels = 'mm' === $f['labels'] ? array_values( array_map( function ( $m ) { return isset( $m['name'] ) ? $m['name'] : ''; }, (array) $data['makermobile'] ) ) : $f['labels'];
+				$labels = 'mm' === $f['labels'] ? array_values(
+					array_map(
+						function ( $m ) {
+							return isset( $m['name'] ) ? $m['name'] : '';
+						},
+						(array) $data['makermobile']
+					)
+				) : $f['labels'];
 				echo '<div class="mmc-numlist">';
 				foreach ( $labels as $i => $label ) {
 					$v = is_array( $val ) && isset( $val[ $i ] ) && is_numeric( $val[ $i ] ) ? (string) $val[ $i ] : '';

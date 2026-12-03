@@ -55,8 +55,8 @@ class MMC_Shortcodes {
 		wp_enqueue_script( 'mmc-cockpit' );
 		if ( ! self::$data_printed ) {
 			self::$data_printed = true;
-			$json   = wp_json_encode( MMC_Data::get(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
-			$config = wp_json_encode( array( 'base' => MMC_URL ), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG );
+			$json               = wp_json_encode( MMC_Data::get(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+			$config             = wp_json_encode( array( 'base' => MMC_URL ), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG );
 			wp_add_inline_script( 'mmc-cockpit', 'window.MM_COCKPIT_DATA = ' . $json . ';window.MM_COCKPIT_CONFIG = ' . $config . ';', 'before' );
 		}
 	}
@@ -96,7 +96,14 @@ class MMC_Shortcodes {
 
 	/** [makermobil_bereich name="…" jahr="…"] */
 	public static function bereich( $atts ) {
-		$a    = shortcode_atts( array( 'name' => '', 'jahr' => '' ), $atts, 'makermobil_bereich' );
+		$a    = shortcode_atts(
+			array(
+				'name' => '',
+				'jahr' => '',
+			),
+			$atts,
+			'makermobil_bereich'
+		);
 		$name = sanitize_key( $a['name'] );
 		if ( '' === $name ) {
 			return current_user_can( 'edit_pages' ) ? '<p><strong>Makermobil Cockpit:</strong> Bitte im Shortcode einen Bereich angeben, z. B. [makermobil_bereich name="plattform"].</p>' : '';

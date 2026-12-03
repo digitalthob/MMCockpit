@@ -1,0 +1,84 @@
+MAKERMOBIL COCKPIT – PRÜFPROTOKOLL (Vorprüfung durch Team Makermobil)
+======================================================================
+Plugin-Version: 1.1.0          Datum: 03.12.2026
+Prüfumgebung:   WordPress 6.9.12, PHP 8.3.6, Chromium (Playwright), lokale Testinstallation
+Werkzeuge:      PHP_CodeSniffer 3.13.6, WordPress Coding Standards (WPCS 3), PHPCompatibilityWP
+
+Diese Vorprüfung ersetzt kein unabhängiges Sicherheits-Review. Sie soll der Agentur
+den Einstieg erleichtern und dokumentiert, was bereits geprüft wurde.
+
+1) Automatische Codeprüfung
+----------------------------
+a) Sicherheitsregeln (Escaping, Nonces, Bereinigung, Redirects, DB, PHP-Funktionen)
+   phpcs --standard=WordPress --sniffs=WordPress.Security.*,WordPress.DB.*,WordPress.WP.AlternativeFunctions,WordPress.PHP.*
+   Ergebnis: 0 Fehler, 0 Warnungen
+   Begründete Ausnahmen (im Code mit phpcs:ignore und Begründung markiert):
+     - includes/class-mmc-admin.php:50  [NonceVerification]  nur Anzeige/Navigation im Backend, keine Datenänderung
+     - includes/class-mmc-admin.php:97  [NonceVerification]  nur Anzeige/Navigation im Backend, keine Datenänderung
+     - includes/class-mmc-admin.php:137  [EscapeOutput]  sc_field() maskiert alle Werte intern mit esc_attr()
+     - includes/class-mmc-admin.php:146  [EscapeOutput]  sc_field() maskiert alle Werte intern mit esc_attr()
+     - includes/class-mmc-admin.php:172  [EscapeOutput]  sc_field() maskiert alle Werte intern mit esc_attr()
+     - includes/class-mmc-admin.php:384  [ValidatedSanitizedInput]  wird feldweise bereinigt
+     - includes/class-mmc-admin.php:406  [ValidatedSanitizedInput]  JSON, wird unten bereinigt
+     - includes/class-mmc-data.php:18  [file_get_contents_file_get_contents]  lokale Datei im Plugin-Ordner, kein Netzabruf
+
+b) Kompletter Regelsatz WordPress-Extra
+   Ergebnis: 0 Fehler, 0 Warnungen
+
+c) PHP-Kompatibilität ab PHP 7.4 (PHPCompatibilityWP, testVersion 7.4-)
+   Ergebnis: 0 Fehler, 0 Warnungen
+
+d) PHP-Syntax (php -l) für alle PHP-Dateien
+   Ergebnis: 21 Dateien ohne Syntaxfehler
+
+2) Manuelle Prüfpunkte im Code
+------------------------------
+[OK] Direkter Dateiaufruf: alle PHP-Dateien prüfen ABSPATH bzw. WP_UNINSTALL_PLUGIN;
+     leere index.php in jedem Ordner (keine Verzeichnisauflistung).
+[OK] Berechtigungen: Backend und alle Speicher-Aktionen nur mit current_user_can('edit_pages')
+     (anpassbar über den Filter „mmc_capability“).
+[OK] CSRF: alle drei admin-post-Aktionen (mmc_save, mmc_import, mmc_reset) mit Nonce
+     (check_admin_referer); keine nopriv-Aktionen registriert.
+[OK] Eingaben: jedes Feld wird nach Typ bereinigt (sanitize_text_field, sanitize_textarea_field,
+     sanitize_hex_color, Zahlen-/Datums-/Monatsprüfung, Auswahllisten gegen Whitelist).
+     Import: JSON wird geprüft und rekursiv bereinigt.
+[OK] Ausgaben: Backend mit esc_html/esc_attr/esc_url/esc_textarea. Frontend: Daten werden
+     per wp_json_encode mit JSON_HEX_TAG/AMP/APOS/QUOT in ein Inline-Skript geschrieben;
+     das Frontend-JavaScript maskiert alle Texte, prüft Farben (Hex) und Bildpfade (Whitelist-Muster).
+[OK] Keine eigenen Datenbanktabellen, keine SQL-Abfragen, keine REST-Endpunkte, kein AJAX,
+     keine Datei-Uploads auf den Server, keine Cronjobs, keine Server-Anfragen nach außen.
+[OK] Datenhaltung: eine Option „mmc_cockpit_data“ (autoload = nein); wird bei Deinstallation
+     gelöscht (uninstall.php).
+[OK] Externe Ressourcen: Schriften, Chart.js 4.4.1 (MIT) und Leaflet 1.9.4 (BSD-2) liegen lokal
+     im Plugin. Einzige externe Quelle im Browser: Kartenkacheln von basemaps.cartocdn.com
+     (optional erst nach Klick, Schalter „Karte erst nach Klick laden“).
+[i]  Die Cockpit-Daten sind öffentlich (stehen als JSON im Seitenquelltext) – das ist gewollt,
+     sie enthalten nur veröffentlichte Kennzahlen, keine personenbezogenen Daten.
+[i]  Inline-Skript für die Daten: Bei einer strengen Content-Security-Policy (script-src ohne
+     'unsafe-inline') muss das Inline-Skript per Nonce/Hash erlaubt werden.
+
+3) Funktionstests (Browser, Testinstallation)
+--------------------------------------------
+[OK] Installation über „Plugins → Installieren → Plugin hochladen“ mit dem ZIP, Aktivierung
+[OK] Deinstallation entfernt alle gespeicherten Werte
+[OK] Startwerte nach Neuinstallation identisch mit makermobil-cockpit-werte.json
+[OK] Seite mit [makermobil_cockpit]: 5 Tabs, alle Bereiche, keine JavaScript-Fehler
+[OK] Einzelne Bereiche per [makermobil_bereich …], mehrere auf einer Seite, unabhängig filterbar
+[OK] Redakteur:in kann Werte ändern, speichern, Zeilen hinzufügen; Änderungen sofort im Frontend
+[OK] Import/Export, Zurücksetzen (mit Bestätigung)
+[OK] Ohne Anmeldung: Backend leitet auf die Anmeldung um; admin-post-Aufruf ohne Anmeldung → HTTP 400,
+     Daten unverändert
+[OK] Eingabe „<script>…</script>“ in einem Textfeld wird entschärft und nicht ausgeführt
+[OK] Theme-Robustheit: simulierte Theme-Stile (Buttons, Überschriften, Tabellen) schlagen nicht durch
+[OK] „Karte erst nach Klick laden“: vor dem Klick kein Abruf externer Kartenkacheln
+[OK] Darstellung Smartphone (390 px) ohne seitliches Überlaufen; Druck/PDF zeigt alle Werte
+
+4) Nicht geprüft – Empfehlung für die Agentur
+---------------------------------------------
+[ ] Test auf einer Staging-Kopie von makermobil.de mit dem echten Theme (Hello Elementor +
+    Child-Theme), Elementor Pro und allen installierten Plugins (Caching, Sicherheit, Consent)
+[ ] Plugin „Plugin Check“ (wordpress.org) auf der Staging-Seite
+[ ] Content-Security-Policy / Sicherheits-Header der Website (Inline-Skript, siehe oben)
+[ ] Caching: nach Änderungen im Backend Seiten-Cache leeren bzw. Seite /cockpit passend konfigurieren
+[ ] Datenschutzerklärung (Kartendienst) mit dem/der Datenschutzbeauftragten abstimmen
+[ ] Unabhängiges Sicherheits-Review des Codes (keine Penetrationstests durchgeführt)

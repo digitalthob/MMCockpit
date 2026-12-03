@@ -10,6 +10,8 @@ P=wordpress-plugin/makermobil-cockpit
 rm -rf "$P/assets"
 mkdir -p "$P/assets" "$P/data" dist
 cp -r assets/css assets/js assets/img assets/fonts assets/vendor "$P/assets/"
+# Verzeichnisinhalte nicht auflisten lassen (WordPress-Praxis)
+find "$P/assets" -type d -exec sh -c 'printf "<?php\n// Silence is golden.\n" > "$1/index.php"' _ {} \;
 
 node -e '
   const fs = require("fs"), vm = require("vm");
