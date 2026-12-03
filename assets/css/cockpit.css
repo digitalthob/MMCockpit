@@ -438,6 +438,12 @@ body.mmc-standalone { margin: 0; background: #F7F7F7; }
 .mmc .mmc-consent-btn { background: var(--mm-yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); padding: 8px 16px; font: 600 0.9rem var(--font-body); cursor: pointer; }
 .mmc .mmc-consent-btn:hover, .mmc .mmc-consent-btn:focus { background: #fff; color: var(--ink); border-color: var(--ink); }
 
+/* ── ZEITSTRAHL: seitlich scrollen, Namen bleiben stehen ── */
+.mmc .mmc-gantt-wrap { overscroll-behavior-x: contain; scrollbar-width: thin; }
+.mmc .mmc-g-label { position: sticky; left: 0; z-index: 3; background: #fff; align-self: stretch; }
+.mmc .mmc-g-row:hover .mmc-g-label { background: #fcfbf2; }
+.mmc .mmc-g-head .mmc-g-label { z-index: 4; }
+
 /* ── WIRKUNG ── */
 .mmc .mmc-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 20px; }
 .mmc .mmc-stat { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }

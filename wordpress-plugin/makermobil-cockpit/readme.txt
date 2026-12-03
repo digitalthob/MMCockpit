@@ -4,7 +4,7 @@ Tags: dashboard, shortcode, makerspace, bildung
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 
 Bilanz der Innovationsphase 2023–2026 und Ausblick der Makermobile – als ganzes Cockpit oder in einzelnen Bereichen per Shortcode.
@@ -41,6 +41,10 @@ Bereiche: titel, kennzahlen, wirkung, entwicklung, plattform, meilensteine, jahr
 Werte pflegen dürfen alle mit der Berechtigung „edit_pages“ (Redakteur:innen und Administrator:innen). Anpassbar über den Filter „mmc_capability“.
 
 == Changelog ==
+
+= 1.2.0 =
+* Belegungsplan 2026–2027 inkl. Planung Produktivjahr 2027.
+* Zeitstrahl seitlich scrollbar, Sprung-Buttons je Jahr und „Heute“, Start an der Heute-Linie.
 
 = 1.1.0 =
 * Neuer Bereich „Wirkung“ (Lehrkräfte, Schüler:innen, Schulen, Unterrichtsbeispiele, Lernorte, Schulträger, Eigenmittel).

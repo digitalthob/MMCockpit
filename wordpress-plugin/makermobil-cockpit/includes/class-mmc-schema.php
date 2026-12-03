@@ -154,7 +154,7 @@ class MMC_Schema {
 			),
 			'belegungsplan'   => array(
 				'label' => 'Belegungsplan (Zeitstrahl)',
-				'desc'  => 'Zeitstrahl je Medienzentrum / je Makermobil. Ohne Jahr: ganze Innovationsphase.',
+				'desc'  => 'Zeitstrahl je Medienzentrum / je Makermobil, seitlich scrollbar. Ohne Jahr: Zeitraum aus „Allgemein“ (z. B. 2026–2027).',
 				'jahr'  => array_merge( array( '' ), $years, $ausblick ),
 			),
 			'medienzentren'   => array(
@@ -321,6 +321,17 @@ class MMC_Schema {
 						'label' => 'Produktivphase ab',
 						'type'  => 'month',
 						'help'  => 'Ab diesem Monat wird der Zeitstrahl als Produktivphase hinterlegt.',
+					),
+					array(
+						'key'   => 'belegungsplan.von',
+						'label' => 'Belegungsplan (Gesamtbilanz) von',
+						'type'  => 'month',
+						'help'  => 'Zeitraum des Zeitstrahls „Belegungsplan“. Er lässt sich seitlich scrollen und per Buttons je Jahr ansteuern.',
+					),
+					array(
+						'key'   => 'belegungsplan.bis',
+						'label' => 'Belegungsplan (Gesamtbilanz) bis',
+						'type'  => 'month',
 					),
 				),
 			),

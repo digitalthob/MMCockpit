@@ -230,15 +230,23 @@
   }
 
   // ── Zeitstrahl (Gantt) ─────────────────────────────────────────────
-  function ganttHtml(u, mode) {
+  function ganttHtml(u, mode, from, to) {
+    const years = [];
+    if (from != null) for (let y = idxYear(from); y <= idxYear(to); y++) years.push(y);
+    const now = new Date(), nowIdx = now.getFullYear() * 12 + now.getMonth();
+    const jump = years.length > 1 ? `<div class="mmc-filter"><span class="mmc-filter-label">Springen zu</span>
+          <div class="mmc-seg" role="group" aria-label="Zeitstrahl springen zu">
+            ${years.map((y) => `<button type="button" data-jump="${y * 12}">${y}</button>`).join("")}
+            ${nowIdx >= from && nowIdx <= to ? `<button type="button" data-jump="today">Heute</button>` : ""}
+          </div></div>` : "";
     return `<div class="mmc-filters" id="${u}-gctl">
         <div class="mmc-filter"><span class="mmc-filter-label">Ansicht</span>
           <div class="mmc-seg" role="group" aria-label="Zeitstrahl gruppieren nach">
             <button type="button" data-mode="ort" aria-pressed="${mode === "ort"}">je Medienzentrum</button>
             <button type="button" data-mode="mm" aria-pressed="${mode === "mm"}">je Makermobil</button>
-          </div></div>
+          </div></div>${jump}
       </div>
-      <div class="mmc-gantt-wrap"><div class="mmc-gantt" id="${u}-gantt"></div></div>
+      <div class="mmc-gantt-wrap" id="${u}-gwrap"><div class="mmc-gantt" id="${u}-gantt"></div></div>
       <div class="mmc-legend">
         <span><i style="background:${C.blue}"></i>Einsatz bei Medienzentrum (Farbe = Makermobil)</span>
         <span><i style="background:#fff;border:2px dashed ${C.blue}"></i>beim Team Makermobil</span>
@@ -258,7 +266,22 @@
       draw();
     }));
     function draw() { drawGantt(ctx, u, from, to, mode, getFilter ? getFilter() : null); }
+    const wrap = ctx.root.querySelector("#" + u + "-gwrap");
+    const scrollTo = (idx, smooth) => {
+      const g = wrap.querySelector(".mmc-gantt");
+      const labelW = wrap.querySelector(".mmc-g-label") ? wrap.querySelector(".mmc-g-label").offsetWidth : 0;
+      const trackW = g.scrollWidth - labelW;
+      const x = ((idx - from) / (to - from + 1)) * trackW;
+      wrap.scrollTo({ left: Math.max(0, x), behavior: smooth && !REDUCED ? "smooth" : "auto" });
+    };
+    ctl.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => {
+      const n = new Date();
+      scrollTo(b.dataset.jump === "today" ? n.getFullYear() * 12 + n.getMonth() - 1 : Number(b.dataset.jump), true);
+    }));
     draw();
+    // Start: heute im Blick (eine Spalte Vorlauf)
+    const n = new Date(), nowIdx = n.getFullYear() * 12 + n.getMonth();
+    if (nowIdx > from && nowIdx <= to) requestAnimationFrame(() => scrollTo(nowIdx - 2, false));
     return draw;
   }
 
@@ -267,11 +290,12 @@
     const detail = ctx.root.querySelector("#" + u + "-gdetail");
     const total = to - from + 1;
     const L = (i) => ((i - from) / total) * 100;
+    el.style.minWidth = total > 14 ? `${200 + total * 64}px` : "";
     const items = BEL.filter((b) => inRange(b, from, to) && (!mmFilter || b.mm === mmFilter));
 
     let head = "";
     for (let i = from; i <= to; i++) {
-      head += `<div class="mmc-g-month" style="left:${L(i)}%;width:${100 / total}%">${total > 18 ? MON[idxMonth(i)][0] : MON[idxMonth(i)]}</div>`;
+      head += `<div class="mmc-g-month" style="left:${L(i)}%;width:${100 / total}%">${MON[idxMonth(i)]}</div>`;
       if (idxMonth(i) === 0 || i === from) head += `<div class="mmc-g-year" style="left:${L(i)}%">${idxYear(i)}</div>`;
     }
     let grid = "";
@@ -667,11 +691,12 @@
 
     belegungsplan: (ctx, o) => {
       const u = ctx.uid();
-      const [from, to] = rangeFor(o.phase);
+      const bp = D.meta.belegungsplan || {};
+      const [from, to] = !o.phase && YM.test(bp.von || "") && YM.test(bp.bis || "") ? [ymIdx(bp.von), ymIdx(bp.bis)] : rangeFor(o.phase);
       const n = BEL.filter((b) => b.typ === "mz" && inRange(b, from, to)).length;
       return {
         html: card({ eyebrow: "Standorte", title: `Belegungsplan ${idxYear(from) === idxYear(to) ? idxYear(from) : idxYear(from) + "–" + idxYear(to)}`, icon: "calendar", color: C.blue,
-          body: ganttHtml(u, "ort"), badge: tag(`${n} Stationierungen`) }),
+          body: ganttHtml(u, "ort", from, to), badge: tag(`${n} Stationierungen`) }),
         init: () => wireGantt(ctx, u, from, to, null, "ort"),
       };
     },
@@ -716,7 +741,7 @@
         </div>
         <div id="${u}-map" class="mmc-map"></div>
         <h4 class="mmc-h mmc-sub-h">${ausblick ? "Zeitstrahl" : "Zeitstrahl " + y}</h4>
-        ${ganttHtml(u, "mm")}${planung}`;
+        ${ganttHtml(u, "mm", from, to)}${planung}`;
       return {
         html: card({ eyebrow: ausblick ? "Übergang in die Produktivphase" : "Wo war das Makermobil im Einsatz?",
           title: ausblick ? `Stationierung ${idxLabel(from)} – ${idxLabel(to)}` : `Stationierung ${y}`, icon: "pin", color: C.blue, body }),
