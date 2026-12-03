@@ -24,6 +24,7 @@ window.MM_COCKPIT_DATA = {
     karteNachKlick: false,         // true = Karte (externer Dienst CARTO/OSM) erst nach Klick laden
     laufzeit: { von: "2023-01", bis: "2026-12" },   // Innovationsphase (Entwicklungsphase)
     produktivAb: "2027-01",                          // Start der Produktivphase
+    belegungsplan: { von: "2026-01", bis: "2027-12" }, // Zeitraum des Zeitstrahls „Belegungsplan“ (Gesamtbilanz)
   },
 
   /* ── Flotte ─────────────────────────────────────────────────────── */
@@ -60,6 +61,7 @@ window.MM_COCKPIT_DATA = {
     "SMZ Karlsruhe":   { name: "SMZ Karlsruhe",          typ: "mz", coords: [49.009, 8.389] },
     "Calw":            { name: "Calw",                   typ: "mz", coords: [48.714, 8.735] },
     "Rhein-Neckar":    { name: "Rhein-Neckar-Kreis",     typ: "mz", coords: [49.485, 8.468] },
+    "Ostalbkreis":     { name: "Ostalbkreis",            typ: "mz", coords: [48.799, 9.798] },
     "Zollernalb":      { name: "Zollernalbkreis",        typ: "mz", coords: [48.235, 8.908] },
     "Lörrach":         { name: "Lörrach",                typ: "mz", coords: [47.615, 7.661] },
     "Ulm":             { name: "Ulm",                    typ: "mz", coords: [48.401, 9.999] },
@@ -96,34 +98,43 @@ window.MM_COCKPIT_DATA = {
     { mm: 1, ort: "Team MM",         von: "2026-02", bis: "2026-05", workshops: 12, personen: 353, notiz: "" },
     { mm: 1, ort: "Calw",            von: "2026-06", bis: "2026-07", workshops: 10, personen: 2282, notiz: "" },
     { mm: 1, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 1, ort: "Team MM",         von: "2026-09", bis: "2027-12", workshops: null, personen: null, notiz: "dauerhaft beim Team Makermobil" },
+    { mm: 1, ort: "Team MM",         von: "2026-09", bis: "2026-12", workshops: null, personen: null, notiz: "" },
+    { mm: 1, ort: "Neckar-Odenwald", von: "2027-01", bis: "2027-07", workshops: null, personen: null, notiz: "Kooperation mit Tauberbischofsheim" },
     { mm: 2, ort: "Emmendingen",     von: "2026-03", bis: "2026-08", workshops: 14, personen: 404, notiz: "August: Ferienprogramm" },
     { mm: 2, ort: "Rems-Murr-Kreis", von: "2026-09", bis: "2026-09", workshops: null, personen: null, notiz: "Planstand Okt. 2026; laut makermobil.de ab Okt. in Ravensburg", pruefen: true },
-    { mm: 2, ort: "Ravensburg",      von: "2026-10", bis: "2027-01", workshops: 1, personen: 98, notiz: "laut makermobil.de" },
+    { mm: 2, ort: "Ravensburg",      von: "2026-10", bis: "2027-07", workshops: 1, personen: 98, notiz: "" },
     { mm: 3, ort: "Tuttlingen",      von: "2026-02", bis: "2026-02", workshops: 1, personen: 3, notiz: "" },
     { mm: 3, ort: "Konstanz",        von: "2026-03", bis: "2026-05", workshops: 13, personen: 1184, notiz: "" },
     { mm: 3, ort: "Tuttlingen",      von: "2026-06", bis: "2026-07", workshops: 11, personen: 323, notiz: "" },
     { mm: 3, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 3, ort: "Tuttlingen",      von: "2026-09", bis: "2027-07", workshops: 8, personen: 202, notiz: "Kooperation KMZ Konstanz + Tuttlingen" },
+    { mm: 3, ort: "Tuttlingen",      von: "2026-09", bis: "2026-12", workshops: 8, personen: 202, notiz: "Kooperation KMZ Konstanz + Tuttlingen" },
+    { mm: 3, ort: "Konstanz",        von: "2027-01", bis: "2027-05", workshops: null, personen: null, notiz: "" },
+    { mm: 3, ort: "Tuttlingen",      von: "2027-06", bis: "2027-07", workshops: null, personen: null, notiz: "" },
     { mm: 4, ort: "SMZ Karlsruhe",   von: "2026-03", bis: "2026-05", workshops: 11, personen: 404, notiz: "" },
     { mm: 4, ort: "Team MM",         von: "2026-06", bis: "2026-07", workshops: 12, personen: 315, notiz: "" },
     { mm: 4, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
-    { mm: 4, ort: "SMZ Karlsruhe",   von: "2026-09", bis: "2027-02", workshops: 3, personen: 143, notiz: "Kooperation SMZ Karlsruhe + KA-Land, Calw, Mittelbaden, Pforzheim" },
+    { mm: 4, ort: "SMZ Karlsruhe",   von: "2026-09", bis: "2027-07", workshops: 3, personen: 143, notiz: "Kooperation SMZ Karlsruhe + KA-Land, Calw, Mittelbaden, Pforzheim" },
     { mm: 5, ort: "Rhein-Neckar",    von: "2026-02", bis: "2026-05", workshops: 1, personen: 21, notiz: "" },
     { mm: 5, ort: "Zollernalb",      von: "2026-06", bis: "2026-06", workshops: 7, personen: 195, notiz: "" },
     { mm: 5, ort: "Rhein-Neckar",    von: "2026-07", bis: "2026-07", workshops: 5, personen: 163, notiz: "" },
     { mm: 5, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
+    { mm: 5, ort: "Rhein-Neckar",    von: "2027-01", bis: "2027-07", workshops: null, personen: null, notiz: "mit Mannheim" },
     { mm: 6, ort: "Lörrach",         von: "2026-02", bis: "2026-04", workshops: 10, personen: 217, notiz: "" },
     { mm: 6, ort: "Ulm",             von: "2026-05", bis: "2026-07", workshops: 12, personen: 752, notiz: "" },
     { mm: 6, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
     { mm: 6, ort: "Ravensburg",      von: "2026-09", bis: "2026-10", workshops: null, personen: null, notiz: "Planstand Okt. 2026; laut makermobil.de ab Nov. in Freiburg", pruefen: true },
-    { mm: 6, ort: "Freiburg",        von: "2026-11", bis: "2027-01", workshops: null, personen: null, notiz: "laut makermobil.de" },
+    { mm: 6, ort: "Freiburg",        von: "2026-11", bis: "2027-01", workshops: null, personen: null, notiz: "Bötzingen" },
+    { mm: 6, ort: "Lörrach",         von: "2027-02", bis: "2027-04", workshops: null, personen: null, notiz: "" },
+    { mm: 6, ort: "Emmendingen",     von: "2027-05", bis: "2027-08", workshops: null, personen: null, notiz: "August: Sommerschule" },
     { mm: 7, ort: "Friedrichshafen", von: "2026-02", bis: "2026-07", workshops: 36, personen: 450, notiz: "" },
     { mm: 7, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
     { mm: 7, ort: "Heidenheim",      von: "2026-09", bis: "2027-01", workshops: 4, personen: 179, notiz: "" },
+    { mm: 7, ort: "Ostalbkreis",     von: "2027-02", bis: "2027-03", workshops: null, personen: null, notiz: "" },
+    { mm: 7, ort: "Ulm",             von: "2027-04", bis: "2027-07", workshops: null, personen: null, notiz: "Ulm / Alb-Donau-Kreis" },
     { mm: 8, ort: "Neckar-Odenwald", von: "2026-03", bis: "2026-07", workshops: 78, personen: 812, notiz: "" },
     { mm: 8, ort: "Inspektion",      von: "2026-08", bis: "2026-08", workshops: null, personen: null, notiz: "" },
     { mm: 8, ort: "Freudenstadt",    von: "2026-09", bis: "2027-01", workshops: 2, personen: 18, notiz: "" },
+    { mm: 8, ort: "Zollernalb",      von: "2027-02", bis: "2027-07", workshops: null, personen: null, notiz: "" },
   ],
 
   /* ── Meilensteine (Projektgeschichte) ───────────────────────────── */
@@ -309,7 +320,6 @@ window.MM_COCKPIT_DATA = {
 
     // Anfragen / Planungen ohne festen Zeitraum
     planung: [
-      { mm: 5, text: "Interesse Medienzentrum Mannheim / Heidelberg", zeitraum: null },
     ],
 
     // Medienzentren auf der Standortkarte von makermobil.de

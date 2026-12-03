@@ -12,7 +12,11 @@
       "von": "2023-01",
       "bis": "2026-12"
     },
-    "produktivAb": "2027-01"
+    "produktivAb": "2027-01",
+    "belegungsplan": {
+      "von": "2026-01",
+      "bis": "2027-12"
+    }
   },
   "makermobile": [
     {
@@ -157,6 +161,14 @@
       "coords": [
         49.485,
         8.468
+      ]
+    },
+    "Ostalbkreis": {
+      "name": "Ostalbkreis",
+      "typ": "mz",
+      "coords": [
+        48.799,
+        9.798
       ]
     },
     "Zollernalb": {
@@ -348,10 +360,19 @@
       "mm": 1,
       "ort": "Team MM",
       "von": "2026-09",
-      "bis": "2027-12",
+      "bis": "2026-12",
       "workshops": null,
       "personen": null,
-      "notiz": "dauerhaft beim Team Makermobil"
+      "notiz": ""
+    },
+    {
+      "mm": 1,
+      "ort": "Neckar-Odenwald",
+      "von": "2027-01",
+      "bis": "2027-07",
+      "workshops": null,
+      "personen": null,
+      "notiz": "Kooperation mit Tauberbischofsheim"
     },
     {
       "mm": 2,
@@ -376,10 +397,10 @@
       "mm": 2,
       "ort": "Ravensburg",
       "von": "2026-10",
-      "bis": "2027-01",
+      "bis": "2027-07",
       "workshops": 1,
       "personen": 98,
-      "notiz": "laut makermobil.de"
+      "notiz": ""
     },
     {
       "mm": 3,
@@ -421,10 +442,28 @@
       "mm": 3,
       "ort": "Tuttlingen",
       "von": "2026-09",
-      "bis": "2027-07",
+      "bis": "2026-12",
       "workshops": 8,
       "personen": 202,
       "notiz": "Kooperation KMZ Konstanz + Tuttlingen"
+    },
+    {
+      "mm": 3,
+      "ort": "Konstanz",
+      "von": "2027-01",
+      "bis": "2027-05",
+      "workshops": null,
+      "personen": null,
+      "notiz": ""
+    },
+    {
+      "mm": 3,
+      "ort": "Tuttlingen",
+      "von": "2027-06",
+      "bis": "2027-07",
+      "workshops": null,
+      "personen": null,
+      "notiz": ""
     },
     {
       "mm": 4,
@@ -457,7 +496,7 @@
       "mm": 4,
       "ort": "SMZ Karlsruhe",
       "von": "2026-09",
-      "bis": "2027-02",
+      "bis": "2027-07",
       "workshops": 3,
       "personen": 143,
       "notiz": "Kooperation SMZ Karlsruhe + KA-Land, Calw, Mittelbaden, Pforzheim"
@@ -497,6 +536,15 @@
       "workshops": null,
       "personen": null,
       "notiz": ""
+    },
+    {
+      "mm": 5,
+      "ort": "Rhein-Neckar",
+      "von": "2027-01",
+      "bis": "2027-07",
+      "workshops": null,
+      "personen": null,
+      "notiz": "mit Mannheim"
     },
     {
       "mm": 6,
@@ -542,7 +590,25 @@
       "bis": "2027-01",
       "workshops": null,
       "personen": null,
-      "notiz": "laut makermobil.de"
+      "notiz": "Bötzingen"
+    },
+    {
+      "mm": 6,
+      "ort": "Lörrach",
+      "von": "2027-02",
+      "bis": "2027-04",
+      "workshops": null,
+      "personen": null,
+      "notiz": ""
+    },
+    {
+      "mm": 6,
+      "ort": "Emmendingen",
+      "von": "2027-05",
+      "bis": "2027-08",
+      "workshops": null,
+      "personen": null,
+      "notiz": "August: Sommerschule"
     },
     {
       "mm": 7,
@@ -572,6 +638,24 @@
       "notiz": ""
     },
     {
+      "mm": 7,
+      "ort": "Ostalbkreis",
+      "von": "2027-02",
+      "bis": "2027-03",
+      "workshops": null,
+      "personen": null,
+      "notiz": ""
+    },
+    {
+      "mm": 7,
+      "ort": "Ulm",
+      "von": "2027-04",
+      "bis": "2027-07",
+      "workshops": null,
+      "personen": null,
+      "notiz": "Ulm / Alb-Donau-Kreis"
+    },
+    {
       "mm": 8,
       "ort": "Neckar-Odenwald",
       "von": "2026-03",
@@ -596,6 +680,15 @@
       "bis": "2027-01",
       "workshops": 2,
       "personen": 18,
+      "notiz": ""
+    },
+    {
+      "mm": 8,
+      "ort": "Zollernalb",
+      "von": "2027-02",
+      "bis": "2027-07",
+      "workshops": null,
+      "personen": null,
       "notiz": ""
     }
   ],
@@ -1010,13 +1103,7 @@
         "detail": "Start ab Schuljahr 2027"
       }
     ],
-    "planung": [
-      {
-        "mm": 5,
-        "text": "Interesse Medienzentrum Mannheim / Heidelberg",
-        "zeitraum": null
-      }
-    ],
+    "planung": [],
     "netzwerk": [
       {
         "name": "KMZ Bodenseekreis",

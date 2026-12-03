@@ -1,6 +1,6 @@
 MAKERMOBIL COCKPIT – PRÜFPROTOKOLL (Vorprüfung durch Team Makermobil)
 ======================================================================
-Plugin-Version: 1.1.0          Datum: 03.12.2026
+Plugin-Version: 1.2.0          Datum: 03.12.2026
 Prüfumgebung:   WordPress 6.9.12, PHP 8.3.6, Chromium (Playwright), lokale Testinstallation
 Werkzeuge:      PHP_CodeSniffer 3.13.6, WordPress Coding Standards (WPCS 3), PHPCompatibilityWP
 

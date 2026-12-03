@@ -38,7 +38,7 @@ Bitte zuerst 01_Briefing_Makermobil-Cockpit.pdf lesen.
 
 01_Briefing_Makermobil-Cockpit.pdf    Auftrag, Installation, Seite /cockpit, Footer-Link,
                                       Sicherheit, Datenschutz, Abnahme-Checkliste
-02_Plugin/makermobil-cockpit.zip      WordPress-Plugin 1.1.0 (Plugins → Installieren → Plugin hochladen)
+02_Plugin/makermobil-cockpit.zip      WordPress-Plugin 1.2.0 (Plugins → Installieren → Plugin hochladen)
 03_Werte/makermobil-cockpit-werte.json  aktuelle Werte (bereits im Plugin enthalten)
 04_Pruefprotokoll/                    Vorprüfung durch das Team Makermobil
 05_Screenshots/                       so soll es aussehen
