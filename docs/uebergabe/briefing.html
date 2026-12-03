@@ -65,9 +65,9 @@ tr { break-inside: avoid; }
 
 <section class="cover">
   <img src="../../assets/img/makermobil-logo.png" alt="makermobil">
-  <div class="eyebrow">Übergabe an jut-so GmbH · z. Hd. Julian Hoff</div>
+  <div class="eyebrow">Vorschlag für jut-so GmbH · z. Hd. Julian Hoff</div>
   <h1>Makermobil Cockpit</h1>
-  <div class="sub">WordPress-Plugin prüfen und installieren, Seite <strong>makermobil.de/cockpit</strong> einrichten und im Footer verlinken.</div>
+  <div class="sub">Vorschlag zur Umsetzung auf makermobil.de: WordPress-Plugin prüfen und installieren, Seite <strong>makermobil.de/cockpit</strong> einrichten und im Footer verlinken.</div>
 </section>
 
 <div class="meta">
@@ -77,11 +77,14 @@ tr { break-inside: avoid; }
   <div><b>Kontakt</b>makermobil@lmz-bw.de</div>
 </div>
 
+<div class="note"><strong>Bitte als Vorschlag verstehen.</strong> Dieses Briefing beschreibt, wie das Cockpit auf makermobil.de umgesetzt werden <em>könnte</em>. Ob und in welcher Form das geschieht, entscheiden Alex und das Team Makermobil – bitte vor jeder Umsetzung mit ihnen abstimmen. Das Cockpit ist ein Angebot von Thorsten Belzer an das Team.</div>
+
 <h2><span class="n">1</span>Worum es geht</h2>
 <p>Das <strong>Makermobil Cockpit</strong> zeigt die Bilanz der Innovationsphase 2023–2026 und den Ausblick auf die Produktivphase ab 2027. Es enthält Kennzahlen, die Wirkung der Veranstaltungen, den Belegungsplan mit Karte und Zeitstrahl, die digitale Makermobil-Plattform, die Lernformate und das Netzwerk der Medienzentren – gestaltet im Design von makermobil.de.</p>
-<p>Das Cockpit kommt als <strong>eigenständiges WordPress-Plugin</strong>. Nach der Einrichtung pflegt das Team Makermobil alle Werte selbst im Backend. Die Zahlen sind nicht Teil eures Auftrags.</p>
+<p>Das Cockpit kommt als <strong>eigenständiges WordPress-Plugin</strong>. Nach der Einrichtung pflegt das Team Makermobil alle Werte selbst im Backend. Die Zahlen wären also nicht Teil der Umsetzung.</p>
 
-<h2><span class="n">2</span>Euer Auftrag auf einen Blick</h2>
+<h2><span class="n">2</span>Vorgeschlagene Schritte auf einen Blick</h2>
+<p class="muted">Nach Freigabe durch Alex und das Team Makermobil.</p>
 <ol class="tasks">
   <li><div><strong>Sicherheitsprüfung</strong> des Plugins (Code-Review und Test auf Staging) – Freigabe vor dem Live-Gang. Unsere Vorprüfung liegt bei (Abschnitt 7).</div></li>
   <li><div><strong>Installation</strong> zuerst auf der Staging-Umgebung, nach Freigabe auf makermobil.de (Abschnitt 4).</div></li>
@@ -170,7 +173,7 @@ tr { break-inside: avoid; }
   <li><strong>PHPCompatibilityWP</strong> ab PHP 7.4: 0 Befunde</li>
   <li>Funktionstests in einer WordPress-6.9-Testinstallation: Installation per ZIP, Deinstallation, Rechte, Zugriff ohne Anmeldung, Skript-Eingabe in Textfeldern, Theme-Robustheit, Smartphone, 2-Klick-Karte</li>
 </ul>
-<h3>Bitte von euch prüfen</h3>
+<h3>Vorschlag für eure Prüfung</h3>
 <table class="check"><tbody>
   <tr><td><span class="cb"></span></td><td>Code-Review des Plugins und Test auf einer Staging-Kopie mit Theme (Hello Elementor + Child-Theme), Elementor Pro und allen installierten Plugins</td></tr>
   <tr><td><span class="cb"></span></td><td>Plugin „Plugin Check“ (wordpress.org) auf Staging</td></tr>
@@ -193,7 +196,7 @@ tr { break-inside: avoid; }
 <div class="box"><span class="eyebrow">Textvorschlag für die Datenschutzerklärung (unverbindlich, bitte prüfen lassen)</span>
 <p style="margin-top:6px"><strong>Kartendarstellung im Makermobil Cockpit.</strong> Auf der Seite „Cockpit“ zeigen wir eine Karte der Einsatzorte der Makermobile. Die Kartengrafiken werden vom Dienst CARTO (carto.com) auf Grundlage von OpenStreetMap-Daten bereitgestellt. Beim Laden der Karte wird Ihre IP-Adresse an die Server dieses Anbieters übermittelt. Die Karte wird erst geladen, wenn Sie auf „Karte laden“ klicken. Weitere Informationen finden Sie in der Datenschutzerklärung von CARTO.</p></div>
 
-<h2 class="pb"><span class="n">9</span>Abnahme-Checkliste</h2>
+<h2 class="pb"><span class="n">9</span>Vorschlag für eine Abnahme-Checkliste</h2>
 <table class="check"><tbody>
   <tr><td><span class="cb"></span></td><td><code>https://makermobil.de/cockpit/</code> ist erreichbar; Website-Header und -Footer sind sichtbar, das Cockpit hat keine eigene Logo-Leiste und keinen eigenen Footer.</td></tr>
   <tr><td><span class="cb"></span></td><td>Der Footer-Link „Cockpit“ führt auf die Seite – auf Desktop und Smartphone.</td></tr>
@@ -214,7 +217,7 @@ tr { break-inside: avoid; }
   <li><strong>Fragen:</strong> makermobil@lmz-bw.de</li>
 </ul>
 
-<h2 class="pb"><span class="n">11</span>So soll es aussehen</h2>
+<h2 class="pb"><span class="n">11</span>So könnte es aussehen</h2>
 <figure class="shot"><img src="shots/01_Seite-cockpit_Gesamtbilanz.jpg" alt=""><figcaption>Seite /cockpit: gelber Kopfbereich, Tabs und Kennzahlen – darüber der Website-Header (hier nur angedeutet).</figcaption></figure>
 <figure class="shot"><img src="shots/02_Gesamtbilanz_Wirkung.jpg" alt=""><figcaption>Gesamtbilanz: Wirkung der Veranstaltungen.</figcaption></figure>
 <div class="two">
@@ -226,6 +229,6 @@ tr { break-inside: avoid; }
   <figure class="shot" style="max-width:62%"><img src="shots/04_Smartphone.jpg" alt=""><figcaption>Smartphone-Ansicht.</figcaption></figure>
 </div>
 
-<div class="foot">Makermobil Cockpit · Übergabe an jut-so GmbH · Team Makermobil, Landesmedienzentrum Baden-Württemberg · 03.12.2026</div>
+<div class="foot">Makermobil Cockpit · Vorschlag für jut-so GmbH · Team Makermobil, Landesmedienzentrum Baden-Württemberg · 03.12.2026</div>
 </body>
 </html>
